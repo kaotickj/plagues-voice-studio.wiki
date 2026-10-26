@@ -2,7 +2,7 @@
 
 [Wiki home](https://github.com/kaotickj/plagues-voice-studio/wiki/Home) · [Engine setup](https://github.com/kaotickj/plagues-voice-studio/wiki/Engines-and-Models) · [Advanced configuration](https://github.com/kaotickj/plagues-voice-studio/wiki/Advanced-Configuration) · [Troubleshooting](https://github.com/kaotickj/plagues-voice-studio/wiki/Troubleshooting-and-Accessibility)
 
-This page describes `1.0.0rc1` source at `5b3ed5e7a811e7950820359a3b91ce45dcb810aa`. Plague's Voice Studio keeps program files, application state, model assets, Python environments, reference recordings and generated exports in separate locations. Replacing the program alone is not a complete backup or restore.
+This page covers the existing storage layout retained by RC2, with historical RC1 source citations and a dated actual-upgrade result below. Plague's Voice Studio keeps program files, application state, model assets, Python environments, reference recordings and generated exports in separate locations. Replacing the program alone is not a complete backup or restore.
 
 ## Default locations
 
@@ -37,9 +37,9 @@ Under Studio's state directory, preserve files and folders together rather than 
 - `bethesda_source/`: retained Bethesda source/conversion files and backups, when created by that workflow.
 - Other application-owned files present in the directory.
 
-GUI preferences, Export Library folder roots and Bethesda tool paths also use Qt **QSettings** with organization `KaotickJay` and application `PlaguesVoiceStudio`. They are outside the shared state directory, using the platform's Qt-native settings location. The old `KaotickJay/PlaguesVoiceStudio030Experimental` settings identity is read for missing preferences; current choices are not overwritten. Back up the relevant QSettings store separately when preserving the full GUI configuration. A data-home environment override does not itself change this QSettings identity.
+GUI preferences, the selected narration profile/custom controls, Export Library folder roots and Bethesda tool paths also use Qt **QSettings** with organization `KaotickJay` and application `PlaguesVoiceStudio`. They are outside the shared state directory, using the platform's Qt-native settings location. The old `KaotickJay/PlaguesVoiceStudio030Experimental` settings identity is read for missing preferences; current choices are not overwritten. Back up the relevant QSettings store separately when preserving the full GUI configuration. A data-home environment override does not itself change this QSettings identity.
 
-An exported audio file's same-name `.json` sidecar stores the exact source script and generation metadata. Keep the audio and its sidecar together. Moving only the WAV/MP3 loses the script metadata relationship. Keep external source scripts and original recordings as well if they matter to the project.
+An exported audio file's same-name `.json` sidecar stores the source script and generation metadata. RC2 keeps original manuscript, prepared/render input, render scope, voice ID/profile, effective settings and render plan separate; a selected passage must not be mistaken for the full manuscript. Keep the audio and its sidecar together. Moving only the WAV/MP3 loses the script metadata relationship. Keep external source scripts and original recordings as well if they matter to the project.
 
 Sources: [engine/character stores](https://github.com/kaotickj/plagues-voice-studio/blob/5b3ed5e7a811e7950820359a3b91ce45dcb810aa/src/chatterbox_studio/optional_engines.py#L175), [QSettings identity](https://github.com/kaotickj/plagues-voice-studio/blob/5b3ed5e7a811e7950820359a3b91ce45dcb810aa/src/chatterbox_studio/app.py#L90), [missing-only settings migration](https://github.com/kaotickj/plagues-voice-studio/blob/5b3ed5e7a811e7950820359a3b91ce45dcb810aa/src/chatterbox_studio/settings_migration.py).
 
@@ -72,13 +72,15 @@ Studio has no single GUI command that produces a verified complete backup archiv
 
 | Symptom | Check and next action |
 | --- | --- |
-| Voices disappeared after an upgrade | Check the active shared root and app-home override, then whether the active `voices.json` and its referenced audio exist. Inspect migration/voice-consolidation reports before changing indexes. Restore index and audio as a matching set from backup. |
+| Voices seem missing after an upgrade | Check the active shared root, operating-system/data scope and app-home override, then whether the active `voices.json` and referenced audio exist. Compare preserved indexes before assuming deletion. Restore index/audio as a matching set, or re-import original recordings/exemplars you have permission to use. |
 | Optional engine path no longer exists | Keep model/state backups, recreate a compatible native environment or restore it at its original supported path, then select the actual interpreter in **Voice Engines** and save. A copied Windows venv is not a Linux runtime. |
 | Existing models are not found | Check configured root/cache and exact variant filenames. Partial/zero-byte files are not ready. Restore the missing files or retry the explicit installer; do not delete the entire shared store. |
 | New current data folder is empty while old data exists | Current destination blocks automatic merge by design. Back it up, compare both trees and reconcile selected compatible state deliberately; do not expect repeated launches to merge them. |
 | A migrated old path is broken | Check the consolidation journal and real target. Restore the alias or recover the target from backup only after establishing where the complete data lives. Deleting a junction is not the same as safely deleting its target. |
 | Export lacks its script preview | Confirm a matching `.json` sidecar with the same basename exists beside the audio. Older audio without saved metadata cannot reliably recover the original tagged source script. |
 | Low disk space | Identify the actual cache/model/export volume. Cancel work and preserve partial/cache files until their purpose is known. Review duplicate assets with the audit tools below; do not treat similarly named speech and writing models as duplicates. |
+
+In one investigated eleven-versus-five library discrepancy, the five-entry Debian index was byte-identical before and after RC2. The eleven-record index belonged to the original Windows data scope. No RC2 deletion was demonstrated, and six missing identities were not established. Check the original index and recordings/exemplars before re-importing; a package upgrade does not automatically merge separate Windows and Linux libraries.
 
 If JSON state is malformed, preserve the failing file and its error before replacing anything. `optional_engines.json` and character stores report parsing errors; blindly deleting them loses custom paths/profiles. Restore a known-good matching backup or repair a copy first.
 
@@ -104,6 +106,6 @@ Sources: [folder consolidation](https://github.com/kaotickj/plagues-voice-studio
 
 ## Evidence boundary
 
-Migration, no-overwrite behavior, failed-copy cleanup, voice IDs, model precedence, aliases and deduplication have synthetic/fixture test coverage in the source. Historical validation records also describe creator-machine migrations and seeded installer preservation checks. They do not promise schema downgrade compatibility, full disaster recovery or preservation of files outside the tested locations. No migration, consolidation, deduplication or restore was executed against the user's data for this documentation task.
+Migration, no-overwrite behavior, failed-copy cleanup, voice IDs, model precedence, aliases and deduplication have synthetic/fixture test coverage in the source. Historical validation records also describe creator-machine migrations and seeded installer preservation checks. They do not promise schema downgrade compatibility, full disaster recovery or preservation of files outside the tested locations. No migration, consolidation, deduplication or restore was executed for this wiki edit. Separately, the tested Debian RC1-to-RC2 upgrade backed up **47 scoped metadata/plugin files** and preserved the existing **five reference records and paths**. This is a scoped result, not a universal recovery guarantee.
 
 Sources: [storage migration tests](https://github.com/kaotickj/plagues-voice-studio/blob/5b3ed5e7a811e7950820359a3b91ce45dcb810aa/tests/test_storage_migration.py), [shared storage tests](https://github.com/kaotickj/plagues-voice-studio/blob/5b3ed5e7a811e7950820359a3b91ce45dcb810aa/tests/test_shared_storage.py), [testing provenance](https://github.com/kaotickj/plagues-voice-studio/wiki/Testing-and-Provenance).

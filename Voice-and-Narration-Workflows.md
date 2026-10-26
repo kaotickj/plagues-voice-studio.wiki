@@ -2,7 +2,7 @@
 
 [Wiki home](https://github.com/kaotickj/plagues-voice-studio/wiki/Home) · [Quickstart](https://github.com/kaotickj/plagues-voice-studio/wiki/Quickstart) · [Engine setup](https://github.com/kaotickj/plagues-voice-studio/wiki/Engines-and-Models) · [Exports](https://github.com/kaotickj/plagues-voice-studio/wiki/Export-and-Bethesda)
 
-This guide follows the UI in source commit `5b3ed5e7a811e7950820359a3b91ce45dcb810aa`. See [supported versions](https://github.com/kaotickj/plagues-voice-studio/wiki/Supported-Versions) before treating a source feature as verified in a particular package. The application is created by **KaotickJay / Plagued Mods**.
+This guide follows the RC2 UI qualified locally at `ebb921a`; retained pinned RC1 citations describe unchanged baseline behavior where applicable. See [supported versions](https://github.com/kaotickj/plagues-voice-studio/wiki/Supported-Versions) before treating a source feature as verified in a particular package. The application is created by **KaotickJay / Plagued Mods**.
 
 ## Choose the right workspace
 
@@ -11,10 +11,10 @@ This guide follows the UI in source commit `5b3ed5e7a811e7950820359a3b91ce45dcb8
 | **Narration Studio** | Chatterbox script narration, local narration directives and batch jobs | WAV or MP3; main-tab model, reference and export settings |
 | **Voice Engines** | Qwen3-TTS, IndexTTS 2.5 or Kokoro; character profiles and Qwen/Index comparison | WAV; separate Python runtimes and settings |
 | **Export Library** | Finding existing recordings and their saved scripts | Read-only script preview; playback and Bethesda handoff |
-| **Bethesda Voice Export** | Windows-only conversion of an existing recording into a game dialogue asset | External tools, exact Creation Kit names and explicit destination required; Linux candidate omits this production UI |
+| **Bethesda Voice Export** | Windows-only conversion of an existing recording into a game dialogue asset | External tools, exact Creation Kit names and explicit destination required; RC2 on Linux omits this production UI |
 | **Plugins** menu | Writing copy or preparing pronunciations before narration | Reviewed text is sent to Narration Studio; no automatic speech generation |
 
-Full Bethesda production is Windows-only. Published Linux builds may still show its controls; that does not establish a supported Linux converter. Local unpublished candidate `2ca0f76` removes the Linux production tab and handoff actions while preserving ordinary WAV/MP3 export. The steps below describe the source baseline; use Bethesda handoffs only on Windows. See [platform and test scope](https://github.com/kaotickj/plagues-voice-studio/wiki/Export-and-Bethesda).
+Full Bethesda production is Windows-only. RC2 removes the Linux production tab and handoff actions while preserving ordinary WAV/MP3 export. Use Bethesda handoffs only on Windows. See [platform and test scope](https://github.com/kaotickj/plagues-voice-studio/wiki/Export-and-Bethesda).
 
 The Batch Queue belongs to Narration Studio. It does not batch the separate Voice Engines tab or automatically run a plugin pipeline. [UI source](https://github.com/kaotickj/plagues-voice-studio/blob/5b3ed5e7a811e7950820359a3b91ce45dcb810aa/src/chatterbox_studio/app.py#L164-L371), [optional-engine UI](https://github.com/kaotickj/plagues-voice-studio/blob/5b3ed5e7a811e7950820359a3b91ce45dcb810aa/src/chatterbox_studio/engine_lab.py#L150-L250).
 
@@ -35,10 +35,21 @@ The UI recommends 6–20 seconds of clean speech. The importer enforces **longer
 2. Select the **Model**, **Processor**, and reference voice. The **Language** control applies to Multilingual V3. Expressiveness and CFG controls apply to Original English and Multilingual V3, not Turbo/Nano.
 3. Under **Export**, choose **WAV (PCM 16-bit)** or **MP3 (192 kbps)** and optionally set the output path. Leave it empty for an automatically named export. Relative custom paths resolve under the user's home folder.
 4. Set **Max characters** for chunking and **Segment gap** for silence between chunks. Defaults are 220 characters and 180 ms; the UI ranges are 60–2,000 characters and 0–2,500 ms.
-5. Use **Check tags** if the script contains application directives. Choose **Generate now** when the selected model is ready.
-6. Follow the status/log and segment progress. Use **Play last result**, **Open export folder**, or **Browse all exports** after completion.
+5. Choose **Current settings**, **Clear Narration**, or, with Original English, **Natural Narration (Original English)**. Use **Preview render plan** to review the exact render input/settings without generating audio.
+6. Choose **Generate now** when the selected model is ready.
+7. Follow the status/log and segment progress. Use **Play last result**, **Open export folder**, or **Browse all exports** after completion.
 
 Chunking keeps long text manageable; it does not guarantee identical delivery across segment boundaries. Begin with a short representative passage, then audition names, punctuation, pauses and segment joins. A completed render establishes that an output was written; listening quality and speaker fidelity still need review. [Controls](https://github.com/kaotickj/plagues-voice-studio/blob/5b3ed5e7a811e7950820359a3b91ce45dcb810aa/src/chatterbox_studio/app.py#L222-L332), [job snapshot and execution](https://github.com/kaotickj/plagues-voice-studio/blob/5b3ed5e7a811e7950820359a3b91ce45dcb810aa/src/chatterbox_studio/app.py#L624-L734).
+
+## Narration profiles and selected passages
+
+**Current settings** retains your controls and remains the legacy behavior. **Clear Narration** uses temperature 0.8, a 220-character segment budget, 180 ms gaps, and supported expressiveness/CFG 0.5. **Natural Narration (Original English)** changes generation CFG to 0.3 while keeping those other values and reference-conditioning exaggeration 0.5. It supports built-in and authorized imported references only through Original English; it is unavailable for Nano, Turbo and Multilingual. Turbo/Nano do not expose generation CFG/expressiveness controls.
+
+Profiles never add laughter, coughing, whispers, a DJ identity or other vocal events. Your explicit directions are retained. Selecting Current settings restores your saved custom controls; the profile/custom settings persist through the existing settings store. Natural Narration follows a preference reported for two voices on one short passage/seed, so audition your own material rather than assuming a universal quality improvement.
+
+Choose **Full document** or **Selected passage**. A selected passage is a separate render, not an automatic splice into the previous recording. Include complete opening/closing application directives in a selection. **Preview render plan** (`Ctrl+Shift+P`) shows the render input, original manuscript, steps and effective settings without audio generation. Generate uses the current editor, selection and controls, so preview again after changing them. The source manuscript remains intact; selection/prepared text and engine metadata are stored separately. Keep the matching sidecar to reproduce what was actually rendered.
+
+Sources: [current UI](https://github.com/kaotickj/plagues-voice-studio/blob/main/src/chatterbox_studio/app.py), [job/profile contract](https://github.com/kaotickj/plagues-voice-studio/blob/main/src/chatterbox_studio/jobs.py), [provenance](https://github.com/kaotickj/plagues-voice-studio/wiki/Testing-and-Provenance).
 
 ## Application narration directives
 
@@ -81,7 +92,7 @@ First complete the engine-specific [runtime and model setup](https://github.com/
 3. For Qwen/Index, choose a saved **Reference voice**. Qwen can also use the exact **Reference transcript** to help conditioning. Index's emotion and duration controls are engine-specific.
 4. For Kokoro, choose a **Kokoro voice** preset. **Speaking speed** above 1.0 is faster. Index's **duration factor** above 1.0 is slower; the controls have opposite meanings.
 5. Enter 1–5,000 characters of plain script, or choose **Copy text from Narration Studio**, then remove application directives that are inappropriate for this engine.
-6. Choose **Generate with selected engine**. Results appear in **Recordings and comparison** with render time and WAV path. Select a row for playback or folder access; Bethesda handoff is Windows-only and absent from the local Linux candidate.
+6. Choose **Generate with selected engine**. Results appear in **Recordings and comparison** with render time and WAV path. Select a row for playback or folder access; Bethesda handoff is Windows-only and absent from RC2 on Linux.
 
 **Save profile** remembers a named character's per-engine choices; it does not train or fine-tune a model. **Compare cloning engines** runs Qwen3 then IndexTTS sequentially using the same text/reference and a common language: English, Spanish, Japanese or Chinese. It does not compare every engine or include Kokoro. Compare actual recordings as well as elapsed time. [Voice Engines controls](https://github.com/kaotickj/plagues-voice-studio/blob/5b3ed5e7a811e7950820359a3b91ce45dcb810aa/src/chatterbox_studio/engine_lab.py#L150-L250), [request and comparison](https://github.com/kaotickj/plagues-voice-studio/blob/5b3ed5e7a811e7950820359a3b91ce45dcb810aa/src/chatterbox_studio/engine_lab.py#L419-L522), [request limits](https://github.com/kaotickj/plagues-voice-studio/blob/5b3ed5e7a811e7950820359a3b91ce45dcb810aa/src/chatterbox_studio/optional_engines.py#L111-L153).
 
@@ -93,4 +104,4 @@ Keep the original script, the final audio, and its matching `.json` sidecar toge
 
 ## Verification scope
 
-This page was written from source/UI declarations and inspected tests, without generating audio or exercising the user's installed app. `test_narration_markup.py`, `test_export_metadata.py`, `test_writer_plugin.py`, `test_optional_engines.py` and the GUI wiring tests encode regression expectations; inspection alone is not a new passing test run. Package-specific and historical results belong in [Testing and provenance](https://github.com/kaotickj/plagues-voice-studio/wiki/Testing-and-Provenance).
+This wiki revision was prepared without interacting with the installed app or generating audio. It incorporates separately recorded RC2 source/frozen/upgrade evidence and user listening/restart feedback; those scopes are detailed in Testing and Provenance. `test_narration_markup.py`, `test_export_metadata.py`, `test_writer_plugin.py`, `test_optional_engines.py` and the GUI wiring tests encode regression expectations; inspection alone is not a new passing test run. Package-specific and historical results belong in [Testing and provenance](https://github.com/kaotickj/plagues-voice-studio/wiki/Testing-and-Provenance).

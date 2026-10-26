@@ -2,11 +2,11 @@
 
 [Wiki home](https://github.com/kaotickj/plagues-voice-studio/wiki/Home) · [Supported versions](https://github.com/kaotickj/plagues-voice-studio/wiki/Supported-Versions) · [Troubleshooting](https://github.com/kaotickj/plagues-voice-studio/wiki/Troubleshooting-and-Accessibility) · [Testing provenance](https://github.com/kaotickj/plagues-voice-studio/wiki/Testing-and-Provenance)
 
-Plague's Voice Studio is created by **KaotickJay (Kaotick Jay)**. Version **1.0.0rc1** is a release candidate for acceptance and feedback. No general-availability date or guaranteed support period is stated in the reviewed source.
+Plague's Voice Studio is created by **KaotickJay (Kaotick Jay)**. Version **1.0.0rc4** is the current local release candidate for acceptance and feedback. No general-availability date or guaranteed support period is stated in the reviewed source.
 
 ## Official downloads and update checks
 
-Use the [official releases page](https://github.com/kaotickj/plagues-voice-studio/releases). Match the filename to the correct platform and verify it using that asset set's SHA-256 manifest. Current public assets include separate Windows and Linux formats and DJ companion downloads; a shared release page does not make the companions part of Studio's installer.
+Use the [official releases page](https://github.com/kaotickj/plagues-voice-studio/releases). The planned v1.0.0rc4 release remains gated until the approved Windows build/installer checks, local Linux qualification and all matching uploads complete; this draft does not claim those future checks passed. Match the filename to the correct platform and verify it using that asset set's SHA-256 manifest. The release family uses separate Windows and Linux formats and DJ companion downloads; a shared release page does not make the companions part of Studio's installer.
 
 In Studio, choose **Check for updates**, then **Check now**. **View official release** opens a validated GitHub release page when offered. The optional **Check for updates automatically when Voice Studio starts** preference is off by default. This performs a metadata lookup, not software installation.
 
@@ -18,18 +18,18 @@ Source: [update checker](https://github.com/kaotickj/plagues-voice-studio/blob/5
 
 Close generation jobs and Studio before replacing program files. Back up scripts, WAV/MP3 plus JSON sidecars, voice metadata/reference audio, engine configuration and relevant settings as described in [storage and recovery](https://github.com/kaotickj/plagues-voice-studio/wiki/Storage-Backup-and-Recovery). Keep a verified copy of the prior installer/package and its checksum if rollback is important to you.
 
-The Windows installer retains its existing identity, directory and settings identity for upgrades. Debian replaces packaged files and preserves per-user data on removal. Historical isolated lifecycle tests preserved seeded files; they do not certify every possible user profile or backward compatibility after a downgrade. There is no automatic rollback manager evidenced here. Restore only from your own verified backup and use paths compatible with the chosen version.
+The Windows installer retains its existing identity, directory and settings identity for upgrades. Debian replaces packaged files and preserves per-user data on removal. Historical isolated lifecycle tests preserved seeded files. The actual Debian RC1-to-RC2 upgrade also preserved the reviewed personal state and five-entry reference library, following a scoped backup. Neither result certifies every profile or schema compatibility after a downgrade. There is no automatic rollback manager evidenced here. Restore only from your own verified backup and use paths compatible with the chosen version.
 
 ## What is still open
 
-- Installer automation for optional runtimes and model onboarding is incomplete. IndexTTS still has advanced setup rather than a complete graphical installer. Local candidate `2ca0f76` inherits repairs for the published-source Multilingual, Qwen and Index readiness gaps from `486d618`; those local fixes are not a new shipped package. See [revision-specific provenance](https://github.com/kaotickj/plagues-voice-studio/wiki/Testing-and-Provenance).
+- Installer automation for optional runtimes and model onboarding is incomplete. IndexTTS still has advanced setup rather than a complete graphical installer. RC2 includes the earlier Multilingual/Qwen/Index readiness repairs and the Nano/Turbo tokenizer-completeness fix; these do not establish fresh optional-model installation. See [revision-specific provenance](https://github.com/kaotickj/plagues-voice-studio/wiki/Testing-and-Provenance).
 - Fresh online model installation and recovery on target machines need dedicated acceptance. Cached offline speech and fake download tests are different evidence.
-- Linux inference and optional-runtime acceptance need coverage beyond startup/package checks and recorded Kokoro CPU use.
-- Full Bethesda LIP/XWM/FUZ production is Windows-only. Local candidate `2ca0f76` removes the Linux production UI/handoffs and retains ordinary WAV/MP3 exports. Fresh platform-gated packages, actual Windows FaceFX/xWMA utilities and in-game lip sync remain acceptance work.
-- Listening quality, voice fidelity and production workload acceptance remain user checks. The completed source audit does not establish a new package-level latency/startup fix or acceptance.
+- Linux optional-runtime acceptance needs coverage beyond historical engine records, current Original English CPU comparisons and startup/package checks. Not every engine/model/device has current real-speech acceptance.
+- Full Bethesda LIP/XWM/FUZ production is Windows-only. RC2 Linux packages exclude that production UI/handoffs and retain ordinary WAV/MP3 exports. Actual Windows FaceFX/xWMA tools and in-game lip sync remain unrun acceptance work.
+- Listening quality, voice fidelity and production workload acceptance remain user checks. Jay preferred CFG 0.3 for both voices in one short blind comparison and later reported faster, more concise/natural use and restart persistence in the installed RC2 setup. This is bounded user feedback, not a universal acoustic or latency benchmark.
 - Installer signing infrastructure is not supplied in the reviewed release record. Model/full-offline redistribution needs review of the relevant upstream terms.
 
-See the pinned [release-readiness record](https://github.com/kaotickj/plagues-voice-studio/blob/5b3ed5e7a811e7950820359a3b91ce45dcb810aa/RELEASE_READINESS.md) and [testing provenance](https://github.com/kaotickj/plagues-voice-studio/wiki/Testing-and-Provenance) for dates and evidence boundaries.
+See the current [release-readiness record](https://github.com/kaotickj/plagues-voice-studio/blob/main/RELEASE_READINESS.md) and [testing provenance](https://github.com/kaotickj/plagues-voice-studio/wiki/Testing-and-Provenance) for dates and evidence boundaries.
 
 ## Reporting a useful problem
 
