@@ -1,8 +1,8 @@
 # Plague's Voice Studio wiki
 
-Created by **KaotickJay (Kaotick Jay)**. This guide documents the published-source baseline, its visible controls and the evidence available for **1.0.0rc1**, a release candidate. Reviewed **October 23, 2026**, against [source commit `5b3ed5e`](https://github.com/kaotickj/plagues-voice-studio/tree/5b3ed5e7a811e7950820359a3b91ce45dcb810aa).
+Created by **KaotickJay (Kaotick Jay)**. Reviewed **November 8, 2026** against [RC4 source commit `fa33c43`](https://github.com/kaotickj/plagues-voice-studio/tree/fa33c43586dfc754f38841a90947db0ba98da125). The newest published Voice Studio download is still **v1.0.0rc1**, a prerelease. The current source identifies itself as **1.0.0rc4**; source features are not automatically present in the RC1 packages.
 
-The separate local audit candidate `2ca0f765b6c88a38d662e872d47b9012b08ffe4c` includes the earlier model/setup fixes at `486d618` and a Windows-only Bethesda production gate. It is unpublished; it has not replaced the installed app or the public packages. [Revision-specific evidence](https://github.com/kaotickj/plagues-voice-studio/wiki/Testing-and-Provenance#local-audit-candidate--separate-from-published-packages) distinguishes the earlier full source suite from the later targeted gate.
+[Supported versions](https://github.com/kaotickj/plagues-voice-studio/wiki/Supported-Versions) separates public downloads, current source and the merged Linux Bethesda work. RC2 remains an unpublished draft; no public RC4 installer is established by the release metadata checked for this update.
 
 For basic installation, first recording and common recovery, start with the [README](https://github.com/kaotickj/plagues-voice-studio/blob/main/README.md). This wiki holds detailed configuration, workflows, plugin development and verification limits. A supported menu entry is not proof of a successful fresh install or of compatibility with every computer.
 
@@ -16,7 +16,7 @@ For basic installation, first recording and common recovery, start with the [REA
 | Move storage, reuse existing weights or protect work | [Storage, backup and recovery](https://github.com/kaotickj/plagues-voice-studio/wiki/Storage-Backup-and-Recovery) |
 | Tune environment overrides, diagnostics or source builds | [Advanced configuration](https://github.com/kaotickj/plagues-voice-studio/wiki/Advanced-Configuration) |
 | Produce narration and manage voice profiles/batches | [Voice and narration workflows](https://github.com/kaotickj/plagues-voice-studio/wiki/Voice-and-Narration-Workflows) |
-| Export recordings or prepare Windows game dialogue assets | [Export and Bethesda](https://github.com/kaotickj/plagues-voice-studio/wiki/Export-and-Bethesda) |
+| Export recordings or prepare game dialogue assets | [Export and Bethesda](https://github.com/kaotickj/plagues-voice-studio/wiki/Export-and-Bethesda) |
 | Use writing/script-preparation plugins or identify DJ additions | [Plugins and DJ tools](https://github.com/kaotickj/plagues-voice-studio/wiki/Plugins-and-DJ-Tools) |
 | Use the observed local Mister/Mama speech panels | [Local DJ plugin addenda](https://github.com/kaotickj/plagues-voice-studio/wiki/Local-DJ-Plugin-Addenda) |
 | Build a compatible plugin | [Plugin development](https://github.com/kaotickj/plagues-voice-studio/wiki/Plugin-Development) |
@@ -26,16 +26,16 @@ For basic installation, first recording and common recovery, start with the [REA
 
 ## Current boundaries
 
-- Application installers install program files and core dependencies. Models are obtained separately; optional Qwen3, IndexTTS and Kokoro runtimes need their own setup.
-- Chatterbox Narration Studio and optional Voice Engines use different controls. Narration markup and batch behavior should not be assumed to apply to every engine.
-- Kokoro uses fixed preset voices; it does not clone a reference recording.
-- The generic Promotional Writer and Pronunciation & Script Prep are bundled. Branded DJ tools and locally installed character plugins have separate distribution and validation.
-- The shipped core PyTorch packages are CPU builds. Experimental native Vulkan speech/music probes are outside supported Studio menus.
-- Full Bethesda LIP/XWM/FUZ production is Windows-only. The local candidate removes its production UI/handoffs on Linux while retaining ordinary WAV/MP3 exports. Automated fixtures do not establish real Windows tools or in-game lip sync.
-- The published-source Multilingual repair status can leave Download disabled; the unpublished local candidate contains a repair. See [model limitations](https://github.com/kaotickj/plagues-voice-studio/wiki/Engines-and-Models).
+- Installers supply the host application. Models and optional engine runtimes remain separate.
+- Current RC4 source includes **Current settings**, **Clear Narration**, **Natural Narration (Original English)**, selected-passage rendering, render-plan preview, and separate original/prepared script metadata.
+- Model readiness now includes Nano/Turbo tokenizer assets, reachable Multilingual repair, expanded Qwen offline-file checks and Index shared-checkpoint fallback. Readiness is not a real inference or fresh-install guarantee.
+- The host PyTorch remains CPU-only. RC4 provides a separately configured experimental **AMD ROCm** Chatterbox route. Original English and one short Linux IndexTTS GPU sample have recorded, machine-specific qualification.
+- Qwen **Native Vulkan** is an explicit Linux source option with strict validation, not a qualified general GPU speech release. Index native Vulkan generation remains disabled. Kokoro uses six fixed presets and cannot clone references.
+- Current source includes Linux Wine-based LIP/XWM/FUZ export, merged in [PR #14](https://github.com/kaotickj/plagues-voice-studio/pull/14). Its setup and evidence are documented under [Export and Bethesda](https://github.com/kaotickj/plagues-voice-studio/wiki/Export-and-Bethesda); it does not establish real game acceptance.
+- Generic Promotional Writer and Pronunciation & Script Prep are bundled. Branded DJ tools and local character plugins have separate versions and validation.
 
 ## Documentation status
 
-These Wiki pages document the published-source baseline and have been reconciled with unpublished local candidate `2ca0f76`. Documentation publication does not publish that candidate or establish package/model/game acceptance. The application source references remain pinned to the reviewed public revision; revision-specific local audit evidence is identified separately.
+All 15 wiki pages were reviewed against the current source, release metadata and version-specific records. Public source citations are pinned to `fa33c43`; older RC1 package evidence remains clearly historical. PR #14 was merged November 8, but source publication and one verified local installation do not establish a public RC4 binary release.
 
-No new user-app screenshots are included. The repository's existing product screenshot shows an older `0.3.0-alpha4` interface and is not evidence of the current release UI. Current labels and behavior are traced to committed UI code and tests, with limitations recorded in [provenance](https://github.com/kaotickj/plagues-voice-studio/wiki/Testing-and-Provenance).
+No new app screenshot, model download, speech render, listening session or game test was performed for this wiki update. The repository product screenshot is an older interface, not proof of current RC4 controls. See [Testing and provenance](https://github.com/kaotickj/plagues-voice-studio/wiki/Testing-and-Provenance).

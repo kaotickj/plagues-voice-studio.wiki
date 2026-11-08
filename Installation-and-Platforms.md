@@ -2,13 +2,13 @@
 
 [Wiki home](https://github.com/kaotickj/plagues-voice-studio/wiki/Home) · [Quickstart](https://github.com/kaotickj/plagues-voice-studio/wiki/Quickstart) · [Supported versions](https://github.com/kaotickj/plagues-voice-studio/wiki/Supported-Versions) · [Engine and model setup](https://github.com/kaotickj/plagues-voice-studio/wiki/Engines-and-Models)
 
-Plague's Voice Studio is created by **KaotickJay**. This page documents the `1.0.0rc1` release candidate and source snapshot `5b3ed5e7a811e7950820359a3b91ce45dcb810aa`, reviewed October 23, 2026. An available package, a successful startup, a configured engine, and successful speech generation are separate checks. See [testing provenance](https://github.com/kaotickj/plagues-voice-studio/wiki/Testing-and-Provenance) before treating a platform as production accepted.
+Plague's Voice Studio is created by **KaotickJay**. This page distinguishes the published `1.0.0rc1` downloads from merged `1.0.0rc4` source `fa33c43586dfc754f38841a90947db0ba98da125`, reviewed November 8, 2026. RC2 is an unpublished draft; no public RC4 installer was verified. An available package, a successful startup, a configured engine, and successful speech generation are separate checks. See [testing provenance](https://github.com/kaotickj/plagues-voice-studio/wiki/Testing-and-Provenance) before treating a platform as production accepted.
 
 ## Choose a package
 
 Use the official [v1.0.0rc1 release](https://github.com/kaotickj/plagues-voice-studio/releases/tag/v1.0.0rc1). The standard downloads omit AI model weights and optional engine environments. Installing the application does not make Qwen, IndexTTS or Kokoro ready to generate speech.
 
-The current setup boundary is explicit: the application installer supplies the host GUI/program files (and APT resolves Linux system dependencies); Model Manager handles selected speech-model transfers; optional runtime setup still requires separate helpers or manual native configuration. An installer that completes as much setup as possible is the desired user experience, but this RC does not provide one tested automatic path through all optional dependencies, licenses and model installs. Fresh complete optional-runtime installation and graphical IndexTTS onboarding remain release acceptance gaps. See [engine setup](https://github.com/kaotickj/plagues-voice-studio/wiki/Engines-and-Models) for the specific source-level blockers.
+The current setup boundary is explicit: the application installer supplies the host GUI/program files (and APT resolves Linux system dependencies); Model Manager handles selected speech-model transfers; optional runtime setup still requires separate helpers or manual native configuration. An installer that completes as much setup as possible is the desired user experience, but this RC does not provide one tested automatic path through all optional dependencies, licenses and model installs. Fresh complete optional-runtime installation and graphical IndexTTS onboarding remain release acceptance gaps. See [engine setup](https://github.com/kaotickj/plagues-voice-studio/wiki/Engines-and-Models) for current setup requirements and repaired readiness checks.
 
 | Package | Target and requirements | Launch |
 | --- | --- | --- |
@@ -21,7 +21,7 @@ The Linux packages were added to the RC release after the original Windows build
 
 No macOS, ARM, Android, Alpine/musl or older-glibc package is established by this source/release evidence. The Debian package is not evidence of acceptance on every Debian-derived distribution. Source installation metadata permits Python `>=3.11,<3.13`; the pinned release build scripts specifically require Python 3.12. Frozen application packages do not require a separate system Python for the host GUI.
 
-Sources: [installer OS/architecture and install identity](https://github.com/kaotickj/plagues-voice-studio/blob/5b3ed5e7a811e7950820359a3b91ce45dcb810aa/installer.iss#L22), [Linux instructions](https://github.com/kaotickj/plagues-voice-studio/blob/5b3ed5e7a811e7950820359a3b91ce45dcb810aa/LINUX.md), [Python metadata](https://github.com/kaotickj/plagues-voice-studio/blob/5b3ed5e7a811e7950820359a3b91ce45dcb810aa/pyproject.toml#L5).
+Sources: [installer OS/architecture and install identity](https://github.com/kaotickj/plagues-voice-studio/blob/fa33c43586dfc754f38841a90947db0ba98da125/installer.iss), [Linux instructions](https://github.com/kaotickj/plagues-voice-studio/blob/fa33c43586dfc754f38841a90947db0ba98da125/LINUX.md), [Python metadata](https://github.com/kaotickj/plagues-voice-studio/blob/fa33c43586dfc754f38841a90947db0ba98da125/pyproject.toml).
 
 ## Verify downloads
 
@@ -71,7 +71,7 @@ sudo apt remove plagues-voice-studio
 
 Removal affects packaged program files. Per-user models, voices, recordings and settings remain in their own locations. Preserve a backup before upgrades even though seeded-data preservation has historical acceptance coverage. No rollback command that restores user data is included.
 
-Source: [Debian package paths, dependencies and desktop entry](https://github.com/kaotickj/plagues-voice-studio/blob/5b3ed5e7a811e7950820359a3b91ce45dcb810aa/scripts/package_linux_deb.py#L17).
+Source: [Debian package paths, dependencies and desktop entry](https://github.com/kaotickj/plagues-voice-studio/blob/fa33c43586dfc754f38841a90947db0ba98da125/scripts/package_linux_deb.py).
 
 ## Linux portable setup
 
@@ -111,7 +111,7 @@ Windows release build, with Python 3.12, Git and Inno Setup 6 available:
 
 The retained `-FullOffline` build option concerns the four Chatterbox variants only. It does not install Qwen, IndexTTS or Kokoro environments. A full-offline bundle is a separate distribution decision with size/license checks; it is not one of the standard model-on-demand downloads described above.
 
-Linux x86-64 release build, on the documented Ubuntu 24.04 baseline with Python 3.12 and native build tools:
+Linux x86-64 source build with Python 3.12 and native build tools. Record the actual build host and glibc requirement; the RC1 portable baseline does not establish the ABI of a newly built RC4 package:
 
 ```sh
 bash scripts/build_linux.sh
@@ -124,6 +124,6 @@ Next: [Engine setup](https://github.com/kaotickj/plagues-voice-studio/wiki/Engin
 
 ## Bethesda platform boundary
 
-Full Bethesda LIP/XWM/FUZ production is Windows-only. The current published-source baseline can still show Linux controls, but that does not make the Windows FaceFX/xWMA tools supported on Linux. Local unpublished candidate `2ca0f76` removes the Linux production tab/handoff actions and excludes its UI module from Linux packaging. Ordinary WAV/MP3 export, portable format/project helpers and saved project data remain. Wine is not integrated or validated.
+Current RC4 source exposes Bethesda export and audio handoffs on Windows and Linux. Linux requires explicitly configured Wine, an initialized dedicated prefix, legitimate user-supplied Windows conversion tools and native FFmpeg. It is not a native port of Bethesda's utilities and does not install them automatically. See [Export and Bethesda](https://github.com/kaotickj/plagues-voice-studio/wiki/Export-and-Bethesda) and the [Linux dependency guide](https://github.com/kaotickj/plagues-voice-studio/blob/fa33c43586dfc754f38841a90947db0ba98da125/BETHESDA_LINUX.md).
 
-The candidate passed 121 unique targeted tests and Linux Python 3.12 source-overlay GUI smoke; Windows branches and package-spec rules were simulated. No freshly rebuilt platform-gated package, native Windows execution, genuine external-tool output or game acceptance is claimed. See [Bethesda workflow](https://github.com/kaotickj/plagues-voice-studio/wiki/Export-and-Bethesda) and [revision-specific test evidence](https://github.com/kaotickj/plagues-voice-studio/wiki/Testing-and-Provenance#local-audit-candidate--separate-from-published-packages).
+PR #14 is merged, but no public RC4 installer was verified. A successful local package/install check does not establish every clean machine or a downloadable release. Check [Supported versions](https://github.com/kaotickj/plagues-voice-studio/wiki/Supported-Versions) before replacing an installed copy.

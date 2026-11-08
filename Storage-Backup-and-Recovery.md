@@ -2,7 +2,7 @@
 
 [Wiki home](https://github.com/kaotickj/plagues-voice-studio/wiki/Home) · [Engine setup](https://github.com/kaotickj/plagues-voice-studio/wiki/Engines-and-Models) · [Advanced configuration](https://github.com/kaotickj/plagues-voice-studio/wiki/Advanced-Configuration) · [Troubleshooting](https://github.com/kaotickj/plagues-voice-studio/wiki/Troubleshooting-and-Accessibility)
 
-This page describes `1.0.0rc1` source at `5b3ed5e7a811e7950820359a3b91ce45dcb810aa`. Plague's Voice Studio keeps program files, application state, model assets, Python environments, reference recordings and generated exports in separate locations. Replacing the program alone is not a complete backup or restore.
+This page describes merged `1.0.0rc4` source at `fa33c43586dfc754f38841a90947db0ba98da125`, reviewed November 8, 2026. Plague's Voice Studio keeps program files, application state, model assets, Python environments, reference recordings and generated exports in separate locations. Replacing the program alone is not a complete backup or restore.
 
 ## Default locations
 
@@ -23,7 +23,7 @@ This page describes `1.0.0rc1` source at `5b3ed5e7a811e7950820359a3b91ce45dcb810
 
 Hugging Face resolution deliberately preserves a preexisting cache: if the shared `models/huggingface` destination does not exist and a legacy `HF_HOME` (default `~/.cache/huggingface`) does, it reuses that legacy location. Once the shared destination exists, it is preferred. Optional engine children receive `HF_HOME`, `HF_HUB_CACHE` and `HUGGINGFACE_HUB_CACHE` derived from that resolver.
 
-Sources: [shared storage contract](https://github.com/kaotickj/plagues-voice-studio/blob/5b3ed5e7a811e7950820359a3b91ce45dcb810aa/src/plagued_ai/__init__.py#L10), [Studio paths](https://github.com/kaotickj/plagues-voice-studio/blob/5b3ed5e7a811e7950820359a3b91ce45dcb810aa/src/chatterbox_studio/paths.py#L23), [export location](https://github.com/kaotickj/plagues-voice-studio/blob/5b3ed5e7a811e7950820359a3b91ce45dcb810aa/src/chatterbox_studio/pvs_library.py#L29).
+Sources: [shared storage contract](https://github.com/kaotickj/plagues-voice-studio/blob/fa33c43586dfc754f38841a90947db0ba98da125/src/plagued_ai/__init__.py), [Studio paths](https://github.com/kaotickj/plagues-voice-studio/blob/fa33c43586dfc754f38841a90947db0ba98da125/src/chatterbox_studio/paths.py), [export location](https://github.com/kaotickj/plagues-voice-studio/blob/fa33c43586dfc754f38841a90947db0ba98da125/src/chatterbox_studio/pvs_library.py).
 
 ## Important state files
 
@@ -39,9 +39,9 @@ Under Studio's state directory, preserve files and folders together rather than 
 
 GUI preferences, Export Library folder roots and Bethesda tool paths also use Qt **QSettings** with organization `KaotickJay` and application `PlaguesVoiceStudio`. They are outside the shared state directory, using the platform's Qt-native settings location. The old `KaotickJay/PlaguesVoiceStudio030Experimental` settings identity is read for missing preferences; current choices are not overwritten. Back up the relevant QSettings store separately when preserving the full GUI configuration. A data-home environment override does not itself change this QSettings identity.
 
-An exported audio file's same-name `.json` sidecar stores the exact source script and generation metadata. Keep the audio and its sidecar together. Moving only the WAV/MP3 loses the script metadata relationship. Keep external source scripts and original recordings as well if they matter to the project.
+An exported audio file's same-name `.json` sidecar stores script and generation metadata. RC4 keeps the original manuscript, prepared render text, effective settings and voice/backend identity separate where supplied by the adapter. Keep the audio and its sidecar together. Moving only the WAV/MP3 loses the script metadata relationship. Keep external source scripts and original recordings as well if they matter to the project.
 
-Sources: [engine/character stores](https://github.com/kaotickj/plagues-voice-studio/blob/5b3ed5e7a811e7950820359a3b91ce45dcb810aa/src/chatterbox_studio/optional_engines.py#L175), [QSettings identity](https://github.com/kaotickj/plagues-voice-studio/blob/5b3ed5e7a811e7950820359a3b91ce45dcb810aa/src/chatterbox_studio/app.py#L90), [missing-only settings migration](https://github.com/kaotickj/plagues-voice-studio/blob/5b3ed5e7a811e7950820359a3b91ce45dcb810aa/src/chatterbox_studio/settings_migration.py).
+Sources: [engine/character stores](https://github.com/kaotickj/plagues-voice-studio/blob/fa33c43586dfc754f38841a90947db0ba98da125/src/chatterbox_studio/optional_engines.py), [QSettings identity](https://github.com/kaotickj/plagues-voice-studio/blob/fa33c43586dfc754f38841a90947db0ba98da125/src/chatterbox_studio/app.py), [missing-only settings migration](https://github.com/kaotickj/plagues-voice-studio/blob/fa33c43586dfc754f38841a90947db0ba98da125/src/chatterbox_studio/settings_migration.py).
 
 ## Legacy discovery and first-launch migration
 
@@ -55,7 +55,11 @@ Legacy voice-library handling is conditional. With an active shared `voices.json
 
 Older exports remain browsable from known historical export directories. The old stable Bethesda project database is not automatically migrated; recreate or explicitly review/import compatible mappings in the current profile store.
 
-Sources: [staged migration and excluded assets](https://github.com/kaotickj/plagues-voice-studio/blob/5b3ed5e7a811e7950820359a3b91ce45dcb810aa/src/chatterbox_studio/paths.py#L39), [conditional voice library and read-only IDs](https://github.com/kaotickj/plagues-voice-studio/blob/5b3ed5e7a811e7950820359a3b91ce45dcb810aa/src/chatterbox_studio/pvs_library.py#L54), [reference import](https://github.com/kaotickj/plagues-voice-studio/blob/5b3ed5e7a811e7950820359a3b91ce45dcb810aa/src/chatterbox_studio/voices.py#L31).
+Sources: [staged migration and excluded assets](https://github.com/kaotickj/plagues-voice-studio/blob/fa33c43586dfc754f38841a90947db0ba98da125/src/chatterbox_studio/paths.py), [conditional voice library and read-only IDs](https://github.com/kaotickj/plagues-voice-studio/blob/fa33c43586dfc754f38841a90947db0ba98da125/src/chatterbox_studio/pvs_library.py), [reference import](https://github.com/kaotickj/plagues-voice-studio/blob/fa33c43586dfc754f38841a90947db0ba98da125/src/chatterbox_studio/voices.py).
+
+## Libraries on different computers
+
+Linux and Windows may use different shared roots and reference indexes. The recorded RC2 investigation found five unchanged Debian entries before/after upgrade; an earlier eleven-entry description concerned a Windows library. A different count alone does not demonstrate deletion. Compare the active index and its real audio files before restoring, consolidating or re-importing originals. Kokoro's six presets are independent of imported reference counts.
 
 ## Backup procedure
 
@@ -100,10 +104,10 @@ Review the reported paths and collisions before using `--apply`. Close Studio, w
 
 On Windows compatibility directory links are junctions; on other platforms the helper uses symlinks. Old folder names may therefore be aliases rather than a second copy consuming space. Do not remove aliases while saved paths or older applications depend on them. These scripts have no universal automatic undo command; recovery follows their journals and the backup.
 
-Sources: [folder consolidation](https://github.com/kaotickj/plagues-voice-studio/blob/5b3ed5e7a811e7950820359a3b91ce45dcb810aa/src/plagued_ai/consolidation.py), [voice consolidation](https://github.com/kaotickj/plagues-voice-studio/blob/5b3ed5e7a811e7950820359a3b91ce45dcb810aa/src/plagued_ai/voices.py), [hash/hard-link deduplication](https://github.com/kaotickj/plagues-voice-studio/blob/5b3ed5e7a811e7950820359a3b91ce45dcb810aa/src/plagued_ai/deduplication.py).
+Sources: [folder consolidation](https://github.com/kaotickj/plagues-voice-studio/blob/fa33c43586dfc754f38841a90947db0ba98da125/src/plagued_ai/consolidation.py), [voice consolidation](https://github.com/kaotickj/plagues-voice-studio/blob/fa33c43586dfc754f38841a90947db0ba98da125/src/plagued_ai/voices.py), [hash/hard-link deduplication](https://github.com/kaotickj/plagues-voice-studio/blob/fa33c43586dfc754f38841a90947db0ba98da125/src/plagued_ai/deduplication.py).
 
 ## Evidence boundary
 
 Migration, no-overwrite behavior, failed-copy cleanup, voice IDs, model precedence, aliases and deduplication have synthetic/fixture test coverage in the source. Historical validation records also describe creator-machine migrations and seeded installer preservation checks. They do not promise schema downgrade compatibility, full disaster recovery or preservation of files outside the tested locations. No migration, consolidation, deduplication or restore was executed against the user's data for this documentation task.
 
-Sources: [storage migration tests](https://github.com/kaotickj/plagues-voice-studio/blob/5b3ed5e7a811e7950820359a3b91ce45dcb810aa/tests/test_storage_migration.py), [shared storage tests](https://github.com/kaotickj/plagues-voice-studio/blob/5b3ed5e7a811e7950820359a3b91ce45dcb810aa/tests/test_shared_storage.py), [testing provenance](https://github.com/kaotickj/plagues-voice-studio/wiki/Testing-and-Provenance).
+Sources: [storage migration tests](https://github.com/kaotickj/plagues-voice-studio/blob/fa33c43586dfc754f38841a90947db0ba98da125/tests/test_storage_migration.py), [shared storage tests](https://github.com/kaotickj/plagues-voice-studio/blob/fa33c43586dfc754f38841a90947db0ba98da125/tests/test_shared_storage.py), [testing provenance](https://github.com/kaotickj/plagues-voice-studio/wiki/Testing-and-Provenance).

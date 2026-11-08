@@ -2,7 +2,7 @@
 
 [Wiki home](https://github.com/kaotickj/plagues-voice-studio/wiki/Home) · [Engine/model setup](https://github.com/kaotickj/plagues-voice-studio/wiki/Engines-and-Models) · [Storage and recovery](https://github.com/kaotickj/plagues-voice-studio/wiki/Storage-Backup-and-Recovery) · [Troubleshooting](https://github.com/kaotickj/plagues-voice-studio/wiki/Troubleshooting-and-Accessibility)
 
-This page documents actual controls and configuration boundaries in `1.0.0rc1` source `5b3ed5e7a811e7950820359a3b91ce45dcb810aa`. Setup examples describe actions a user may choose to run; they were not executed during wiki preparation.
+This page documents controls and configuration boundaries in merged `1.0.0rc4` source `fa33c43586dfc754f38841a90947db0ba98da125`, reviewed November 8, 2026. Public RC1 packages may have older controls. Setup examples describe actions a user may choose to run; they were not executed during wiki preparation.
 
 ## Data roots and process environment
 
@@ -25,21 +25,26 @@ plagues-voice-studio
 
 This separates the default data tree but does not redirect Qt preferences, `~/Music`, manually selected paths or external processes. Do not treat it as a fully isolated acceptance test. The dedicated diagnostic code has its own settings-isolation behavior; using those diagnostics is different from a normal interactive launch.
 
-Sources: [root/cache resolution](https://github.com/kaotickj/plagues-voice-studio/blob/5b3ed5e7a811e7950820359a3b91ce45dcb810aa/src/plagued_ai/__init__.py#L10), [app-home precedence](https://github.com/kaotickj/plagues-voice-studio/blob/5b3ed5e7a811e7950820359a3b91ce45dcb810aa/src/chatterbox_studio/paths.py#L86), [QSettings and export resolver](https://github.com/kaotickj/plagues-voice-studio/wiki/Storage-Backup-and-Recovery).
+Sources: [root/cache resolution](https://github.com/kaotickj/plagues-voice-studio/blob/fa33c43586dfc754f38841a90947db0ba98da125/src/plagued_ai/__init__.py), [app-home precedence](https://github.com/kaotickj/plagues-voice-studio/blob/fa33c43586dfc754f38841a90947db0ba98da125/src/chatterbox_studio/paths.py), [QSettings and export resolver](https://github.com/kaotickj/plagues-voice-studio/wiki/Storage-Backup-and-Recovery).
 
 ## Choose compute per engine
 
-| Engine | Available UI choices | What the choice actually means |
+| Engine | Available RC4 source choices | Meaning and evidence limits |
 | --- | --- | --- |
-| Chatterbox | Auto, CPU, NVIDIA CUDA | Auto uses CUDA only if the installed PyTorch runtime reports it available; explicit CUDA errors when unavailable. Standard release PyTorch is CPU-only. |
-| Qwen3/IndexTTS | CPU, Auto, NVIDIA CUDA | The independently installed engine runtime must support the selected device. Selecting CUDA does not install its packages or drivers. |
-| Kokoro on Windows | Auto (prefer DirectML GPU), DirectML GPU, CPU | Uses the independent ONNX Runtime environment. DirectML can execute unsupported operators on CPU. Explicit GPU unavailability is an error. |
-| Kokoro on Linux | Auto (CPU), CPU | Windows DirectML is not offered. |
-| Promotional/DJ writer | Settings in its own AI Setup interface | A llama.cpp CPU/Vulkan writing runtime is separate from speech runtime selection. |
+| Chatterbox host | Auto, CPU, Host PyTorch GPU (CUDA / ROCm) | The standard frozen host Torch is CPU-only. GPU requires a compatible runtime; a menu item cannot supply it. |
+| Chatterbox external | AMD ROCm — external Chatterbox (experimental, Linux) | Separate ROCm Python and reviewed Chatterbox overlay, existing local weights; no automatic CPU fallback. Original English has recorded real GPU qualification. |
+| Qwen3/IndexTTS Python | CPU, Auto, GPU via PyTorch (CUDA / ROCm runtime) | Uses the saved independent interpreter. One short Linux Index ROCm sample is recorded; this is not a general speed/quality claim. |
+| Qwen Native Vulkan | Explicit Linux backend, Vulkan GPU 0 (no fallback) | Reviewed audio.cpp executable/hash and converted models; strict placement checks. Software coverage exists, real RC4 native Qwen speech remains unqualified. |
+| Index Native Vulkan | Configuration/probe only | Generate remains disabled pending qualified native execution; Python Index is separate. |
+| Kokoro Windows | Auto (prefer DirectML GPU), DirectML GPU, CPU | Independent ONNX runtime. Some unsupported operations may execute on CPU. |
+| Kokoro Linux | Auto (CPU), CPU | Windows DirectML is not offered. |
+| Promotional/DJ writer | Its own AI Setup interface | Text-generation CPU/Vulkan runtime, not a speech backend. |
 
-A filename, installed GPU, imported model or passing probe does not establish that inference used the GPU. Check the generation's actual backend/provider metadata. The repository's native Vulkan speech probes and music models do not add supported Studio speech backends. Historical RX 7600 XT results are machine-specific; no universal latency or speedup is promised.
+A selected GPU, successful import probe or runtime-reported device name is not sufficient GPU evidence. Check the generation backend and actual execution record. ROCm uses PyTorch's `torch.cuda` API name for AMD HIP; it is not NVIDIA CUDA or Vulkan. Do not replace a working runtime or change system drivers just to match a control label.
 
-Sources: [Chatterbox device selection](https://github.com/kaotickj/plagues-voice-studio/blob/5b3ed5e7a811e7950820359a3b91ce45dcb810aa/src/chatterbox_studio/engine.py#L24), [Voice Engines device switching](https://github.com/kaotickj/plagues-voice-studio/blob/5b3ed5e7a811e7950820359a3b91ce45dcb810aa/src/chatterbox_studio/engine_lab.py#L302).
+The merged November 8 source preserves manual GPU scheduling and removes artificial CPU-thread/RAM/VRAM caps from the carried-forward runtime patches. The **Legacy GPU lock (ignored)** field is retained for compatibility; cancellation, timeouts, hardware/output checks and no-silent-fallback behavior remain. This is not an automatic resource scheduler or a promise that simultaneous heavy AI workloads are safe on every machine. RC1 packages do not acquire these changes automatically. See [version-specific evidence](https://github.com/kaotickj/plagues-voice-studio/wiki/Testing-and-Provenance).
+
+Sources: [Narration controls](https://github.com/kaotickj/plagues-voice-studio/blob/fa33c43586dfc754f38841a90947db0ba98da125/src/chatterbox_studio/app.py), [Voice Engines controls](https://github.com/kaotickj/plagues-voice-studio/blob/fa33c43586dfc754f38841a90947db0ba98da125/src/chatterbox_studio/engine_lab.py), [ROCm](https://github.com/kaotickj/plagues-voice-studio/blob/fa33c43586dfc754f38841a90947db0ba98da125/src/chatterbox_studio/rocm.py), [Vulkan](https://github.com/kaotickj/plagues-voice-studio/blob/fa33c43586dfc754f38841a90947db0ba98da125/src/chatterbox_studio/native_vulkan.py).
 
 ## Narration controls and limits
 
@@ -56,9 +61,9 @@ Narration Studio snapshots the current text, voice, model and export settings in
 
 Original English and Multilingual receive exaggeration/CFG generation arguments; Turbo/Nano do not. Multilingual receives the selected language ID. Turbo requires an imported reference; other models can use a built-in voice only when their loaded model provides it. Local markup effects alter the exported audio after synthesis; emphasis is a gain lift, not a promise of natural model prosody.
 
-The application restores model, export format, pause and chunk length from QSettings, and writes them on clean close. Last-reference selection is saved separately. The entire script/editor is not automatically a durable project merely because preferences persist; save important text explicitly.
+The application restores model, processor, external ROCm paths, export format, narration profile and custom tuning through QSettings. Last-reference selection is saved separately. Current settings, Clear Narration and Natural Narration preserve distinct effective values; switching back to Current settings restores the custom controls. The entire script/editor is not automatically a durable project merely because preferences persist; save important text explicitly.
 
-Sources: [job validation/defaults](https://github.com/kaotickj/plagues-voice-studio/blob/5b3ed5e7a811e7950820359a3b91ce45dcb810aa/src/chatterbox_studio/jobs.py#L22), [model cache and render](https://github.com/kaotickj/plagues-voice-studio/blob/5b3ed5e7a811e7950820359a3b91ce45dcb810aa/src/chatterbox_studio/engine.py#L105), [saved UI settings](https://github.com/kaotickj/plagues-voice-studio/blob/5b3ed5e7a811e7950820359a3b91ce45dcb810aa/src/chatterbox_studio/app.py#L818).
+Sources: [job validation/defaults](https://github.com/kaotickj/plagues-voice-studio/blob/fa33c43586dfc754f38841a90947db0ba98da125/src/chatterbox_studio/jobs.py), [model cache and render](https://github.com/kaotickj/plagues-voice-studio/blob/fa33c43586dfc754f38841a90947db0ba98da125/src/chatterbox_studio/engine.py), [saved UI settings](https://github.com/kaotickj/plagues-voice-studio/blob/fa33c43586dfc754f38841a90947db0ba98da125/src/chatterbox_studio/app.py).
 
 ## Optional runtime paths and character presets
 
@@ -66,11 +71,11 @@ Use **Voice Engines → Engine environments**, browse to the actual independent 
 
 Runtime locations are saved in `optional_engines.json`. Named characters are saved in `character_profiles.json`, retaining shared reference information and separate engine choices. Reusing one character name for Qwen and Index does not train or merge their weights. Qwen's reference transcript is optional and can help fidelity; Index's emotion is a requested control, not a guarantee of perceived emotion.
 
-Optional engine text is limited to 1–5,000 nonblank characters per generation. Qwen/Index accept local WAV, MP3, FLAC or OGG references. Outputs are WAV only and existing recordings are not overwritten. Output names are made unique. Chatterbox markup is not parsed by this optional workflow; use plain spoken text. The Chatterbox queue does not apply to the optional engine tab.
+Python optional-engine text is limited to 1–5,000 nonblank characters per generation, including a prepared-text length check. Native Vulkan and external Chatterbox ROCm have a 1,000-prepared-character limit in current source. Qwen/Index accept local WAV, MP3, FLAC or OGG references. Outputs are WAV only and existing recordings are not overwritten. Output names are made unique. Chatterbox markup is not parsed by this optional workflow; use plain spoken text. The Chatterbox queue does not apply to the optional engine tab.
 
 **Speed has opposite meanings:** Kokoro speaking speed above `1.0` is faster; Index's duration factor above `1.0` is slower. Both accept `0.5–2.0`. Qwen Base does not use this field. Kokoro character profiles retain preset/speed and cannot supply arbitrary reference cloning. Qwen/Index comparison runs sequentially; Kokoro is excluded from that cloning comparison.
 
-Sources: [request validation](https://github.com/kaotickj/plagues-voice-studio/blob/5b3ed5e7a811e7950820359a3b91ce45dcb810aa/src/chatterbox_studio/optional_engines.py#L111), [runtime/profile stores](https://github.com/kaotickj/plagues-voice-studio/blob/5b3ed5e7a811e7950820359a3b91ce45dcb810aa/src/chatterbox_studio/optional_engines.py#L175), [dynamic speed/preset controls](https://github.com/kaotickj/plagues-voice-studio/blob/5b3ed5e7a811e7950820359a3b91ce45dcb810aa/src/chatterbox_studio/engine_lab.py#L302).
+Sources: [request validation](https://github.com/kaotickj/plagues-voice-studio/blob/fa33c43586dfc754f38841a90947db0ba98da125/src/chatterbox_studio/optional_engines.py), [runtime/profile stores](https://github.com/kaotickj/plagues-voice-studio/blob/fa33c43586dfc754f38841a90947db0ba98da125/src/chatterbox_studio/optional_engines.py), [dynamic speed/preset controls](https://github.com/kaotickj/plagues-voice-studio/blob/fa33c43586dfc754f38841a90947db0ba98da125/src/chatterbox_studio/engine_lab.py).
 
 ## Cancellation, logs and memory pressure
 
@@ -82,13 +87,13 @@ Run memory-heavy speech and writing jobs sequentially when memory is tight. The 
 
 Application close is deferred while generation, downloads, conversion or updates are active. Cancel/stop the relevant work and wait for it to finish before closing again. Chatterbox model transfer Stop waits for the current Hub file transfer; Qwen model tasks use subprocess termination. No general immediate-stop guarantee applies to every stage.
 
-Sources: [isolated child environment](https://github.com/kaotickj/plagues-voice-studio/blob/5b3ed5e7a811e7950820359a3b91ce45dcb810aa/src/chatterbox_studio/optional_engines.py#L250), [native failure hint](https://github.com/kaotickj/plagues-voice-studio/blob/5b3ed5e7a811e7950820359a3b91ce45dcb810aa/src/chatterbox_studio/optional_engines.py#L70), [close behavior](https://github.com/kaotickj/plagues-voice-studio/blob/5b3ed5e7a811e7950820359a3b91ce45dcb810aa/src/chatterbox_studio/app.py#L830).
+Sources: [isolated child environment](https://github.com/kaotickj/plagues-voice-studio/blob/fa33c43586dfc754f38841a90947db0ba98da125/src/chatterbox_studio/optional_engines.py), [native failure hint](https://github.com/kaotickj/plagues-voice-studio/blob/fa33c43586dfc754f38841a90947db0ba98da125/src/chatterbox_studio/optional_engines.py), [close behavior](https://github.com/kaotickj/plagues-voice-studio/blob/fa33c43586dfc754f38841a90947db0ba98da125/src/chatterbox_studio/app.py).
 
 ## Kokoro DirectML graph cache
 
 The Windows DirectML integration can create a derived padding-compatible ONNX graph under the shared Kokoro model folder's `directml` directory. The source model bytes and learned tensors are retained; the derived cache is keyed to the source and transformation version. CPU uses the original model. The historical validation reports approximately 114 MB additional shared cache use and real DirectML provider execution on the creator's machine. This is separate from downloading a second full model or changing graphics drivers.
 
-See the [Kokoro validation record](https://github.com/kaotickj/plagues-voice-studio/blob/5b3ed5e7a811e7950820359a3b91ce45dcb810aa/KOKORO_VALIDATION.md) for its exact graph limitations, operator parity scope and measured samples. Those historical results do not establish identical audio across CPU/GPU or general quality across all scripts.
+See the [Kokoro validation record](https://github.com/kaotickj/plagues-voice-studio/blob/fa33c43586dfc754f38841a90947db0ba98da125/KOKORO_VALIDATION.md) for its exact graph limitations, operator parity scope and measured samples. Those historical results do not establish identical audio across CPU/GPU or general quality across all scripts.
 
 ## Update checks
 
@@ -96,6 +101,6 @@ See the [Kokoro validation record](https://github.com/kaotickj/plagues-voice-stu
 
 Alpha, beta and RC versions are intentionally excluded from stable update offers, even if their GitHub metadata is incorrect. A message saying no newer stable version exists does not mean the currently installed RC is general availability or that no newer prerelease exists. Check the release page when evaluating an RC. A failed network check is separate from voice generation.
 
-Sources: [Updates UI](https://github.com/kaotickj/plagues-voice-studio/blob/5b3ed5e7a811e7950820359a3b91ce45dcb810aa/src/chatterbox_studio/update_dialog.py#L32), [stable filtering and trusted URLs](https://github.com/kaotickj/plagues-voice-studio/blob/5b3ed5e7a811e7950820359a3b91ce45dcb810aa/src/chatterbox_studio/update_checker.py#L47).
+Sources: [Updates UI](https://github.com/kaotickj/plagues-voice-studio/blob/fa33c43586dfc754f38841a90947db0ba98da125/src/chatterbox_studio/update_dialog.py), [stable filtering and trusted URLs](https://github.com/kaotickj/plagues-voice-studio/blob/fa33c43586dfc754f38841a90947db0ba98da125/src/chatterbox_studio/update_checker.py).
 
 Next: [Storage and recovery](https://github.com/kaotickj/plagues-voice-studio/wiki/Storage-Backup-and-Recovery) · [Troubleshooting](https://github.com/kaotickj/plagues-voice-studio/wiki/Troubleshooting-and-Accessibility) · [Testing provenance](https://github.com/kaotickj/plagues-voice-studio/wiki/Testing-and-Provenance)

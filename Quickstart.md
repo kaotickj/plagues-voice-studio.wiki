@@ -2,7 +2,7 @@
 
 [Wiki home](https://github.com/kaotickj/plagues-voice-studio/wiki/Home) · [Installation](https://github.com/kaotickj/plagues-voice-studio/wiki/Installation-and-Platforms) · [Version matrix](https://github.com/kaotickj/plagues-voice-studio/wiki/Supported-Versions) · [Troubleshooting](https://github.com/kaotickj/plagues-voice-studio/wiki/Troubleshooting-and-Accessibility)
 
-Install the packaged application using the [README](https://github.com/kaotickj/plagues-voice-studio/blob/main/README.md). The installer does not include speech weights. This procedure starts with the simplest Chatterbox workflow; optional engine setup is in [Engines and models](https://github.com/kaotickj/plagues-voice-studio/wiki/Engines-and-Models).
+Choose an actual published package using [Installation and platforms](https://github.com/kaotickj/plagues-voice-studio/wiki/Installation-and-Platforms). Public RC1 downloads and current RC4 source differ; the current README also describes intended, unreleased RC4 outputs. The installer does not include speech weights. This procedure starts with the simplest Chatterbox workflow; optional engine setup is in [Engines and models](https://github.com/kaotickj/plagues-voice-studio/wiki/Engines-and-Models).
 
 ## 1. Prepare one model
 
@@ -10,7 +10,7 @@ Open **Model Manager**, choose **Chatterbox Nano**, review its local status and 
 
 Existing models may be discovered without another download. A directory or cache revision alone is not enough: required files must be present. A successful download or a runtime probe still needs a short generation test before relying on that setup.
 
-The Multilingual tokenizer-repair case has a known GUI issue in this snapshot. Use Nano for this first pass and see [model recovery](https://github.com/kaotickj/plagues-voice-studio/wiki/Engines-and-Models) before attempting to repair a working Multilingual installation.
+Current RC4 source checks Nano/Turbo tokenizer assets as well as weights and enables Multilingual tokenizer repair. Older RC1 packages may differ. See [model recovery](https://github.com/kaotickj/plagues-voice-studio/wiki/Engines-and-Models) rather than deleting complete weights to force a repair.
 
 ## 2. Prepare text and voice
 
@@ -28,7 +28,7 @@ Do not assume all models accept the same voice or tags. Turbo requires a referen
 
 Leave the filename empty to use automatic naming, select **WAV (PCM 16-bit)**, and choose **Generate now**. Wait for the job to complete; initial model loading can be slow. **Cancel after current segment** stops the Chatterbox job at a segment boundary.
 
-Choose **Play last result** when you want to listen. Open **Export Library** to browse the result and inspect **Script preview**. The preview comes from the matching JSON sidecar, not speech recognition. Keep that sidecar with the audio when copying or backing up exports.
+In RC4, leave **Current settings** and **Full document** selected for this first test, or inspect **Preview render plan** before generation. Choose **Play last result** to listen. Open **Export Library** to browse the result. RC4 separates **Render input** and **Original manuscript**; older builds have a single script preview. The preview comes from the matching JSON sidecar, not speech recognition. Keep that sidecar with the audio when copying or backing up exports.
 
 If the file is silent, speech is incorrect, or the reference voice is poor, stop before batching: inspect the log and simplify the test. Valid audio file checks do not assess listening quality.
 
@@ -45,4 +45,4 @@ For longer jobs, see [batch and narration workflows](https://github.com/kaotickj
 
 ## Evidence and limits
 
-These steps reflect [Narration Studio controls](https://github.com/kaotickj/plagues-voice-studio/blob/5b3ed5e7a811e7950820359a3b91ce45dcb810aa/src/chatterbox_studio/app.py#L164), [reference validation](https://github.com/kaotickj/plagues-voice-studio/blob/5b3ed5e7a811e7950820359a3b91ce45dcb810aa/src/chatterbox_studio/voices.py#L38) and [model handling](https://github.com/kaotickj/plagues-voice-studio/blob/5b3ed5e7a811e7950820359a3b91ce45dcb810aa/src/chatterbox_studio/model_manager.py). No fresh online model installation, inference, audible playback or installed-app changes were performed while preparing this wiki. See [testing provenance](https://github.com/kaotickj/plagues-voice-studio/wiki/Testing-and-Provenance).
+These steps reflect [Narration Studio controls](https://github.com/kaotickj/plagues-voice-studio/blob/fa33c43586dfc754f38841a90947db0ba98da125/src/chatterbox_studio/app.py), [reference validation](https://github.com/kaotickj/plagues-voice-studio/blob/fa33c43586dfc754f38841a90947db0ba98da125/src/chatterbox_studio/voices.py) and [model handling](https://github.com/kaotickj/plagues-voice-studio/blob/fa33c43586dfc754f38841a90947db0ba98da125/src/chatterbox_studio/model_manager.py). No fresh online model installation, inference, audible playback or installed-app changes were performed while preparing this wiki. See [testing provenance](https://github.com/kaotickj/plagues-voice-studio/wiki/Testing-and-Provenance).
