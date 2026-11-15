@@ -2,26 +2,26 @@
 
 [Wiki home](https://github.com/kaotickj/plagues-voice-studio/wiki/Home) · [Quickstart](https://github.com/kaotickj/plagues-voice-studio/wiki/Quickstart) · [Supported versions](https://github.com/kaotickj/plagues-voice-studio/wiki/Supported-Versions) · [Engine and model setup](https://github.com/kaotickj/plagues-voice-studio/wiki/Engines-and-Models)
 
-Plague's Voice Studio is created by **KaotickJay**. The current local candidate is **1.0.0rc4**, revision `2746de5dd41a87bd0eec6f596f95b7cde3399973`, updated October 26, 2026. It is installed on the creator's Debian machine; final matching Windows/Linux release artifacts remain gated and unpublished. An available package, startup, configured engine and successful speech are separate checks. The package descriptions below are intended RC4 outputs, not completed upload claims. See [testing provenance](https://github.com/kaotickj/plagues-voice-studio/wiki/Testing-and-Provenance) and the [detailed Windows/Linux IndexTTS guide](https://github.com/kaotickj/plagues-voice-studio/wiki/IndexTTS-Installation).
+Plague's Voice Studio is created by **KaotickJay**. This page distinguishes the published `1.0.0rc1` downloads from merged `1.0.0rc4` source `fa33c43586dfc754f38841a90947db0ba98da125`, reviewed November 8, 2026. RC2 is an unpublished draft; no public RC4 installer was verified. An available package, a successful startup, a configured engine, and successful speech generation are separate checks. See [testing provenance](https://github.com/kaotickj/plagues-voice-studio/wiki/Testing-and-Provenance) before treating a platform as production accepted.
 
 ## Choose a package
 
-Use the official Releases page only after the approved Windows workflow, local Linux qualification and matching uploads complete. The table below describes intended RC4 outputs, not a claim that every asset is already public. The standard downloads omit AI model weights and optional engine environments. Installing the application does not make Qwen, IndexTTS or Kokoro ready to generate speech.
+Use the official [v1.0.0rc1 release](https://github.com/kaotickj/plagues-voice-studio/releases/tag/v1.0.0rc1). The standard downloads omit AI model weights and optional engine environments. Installing the application does not make Qwen, IndexTTS or Kokoro ready to generate speech.
 
-The current setup boundary is explicit: the application installer supplies the host GUI/program files (and APT resolves Linux system dependencies); Model Manager handles selected speech-model transfers; optional runtime setup still requires separate helpers or manual native configuration. An installer that completes as much setup as possible is the desired user experience, but this RC does not provide one tested automatic path through all optional dependencies, licenses and model installs. Fresh complete optional-runtime installation and graphical IndexTTS onboarding remain release acceptance gaps. See [engine setup](https://github.com/kaotickj/plagues-voice-studio/wiki/Engines-and-Models) for the specific source-level blockers.
+The current setup boundary is explicit: the application installer supplies the host GUI/program files (and APT resolves Linux system dependencies); Model Manager handles selected speech-model transfers; optional runtime setup still requires separate helpers or manual native configuration. An installer that completes as much setup as possible is the desired user experience, but this RC does not provide one tested automatic path through all optional dependencies, licenses and model installs. Fresh complete optional-runtime installation and graphical IndexTTS onboarding remain release acceptance gaps. See [engine setup](https://github.com/kaotickj/plagues-voice-studio/wiki/Engines-and-Models) for current setup requirements and repaired readiness checks.
 
 | Package | Target and requirements | Launch |
 | --- | --- | --- |
-| `PlaguesVoiceStudio-Setup-1.0.0rc4.exe` | Windows 10 or later; x64-compatible installer. The release uses CPU PyTorch. | Application-menu or desktop shortcut selected during setup. |
+| `PlaguesVoiceStudio-Setup-1.0.0rc1.exe` | Windows 10 or later; x64-compatible installer. The release uses CPU PyTorch. | Application-menu or desktop shortcut selected during setup. |
 | `PlaguesVoiceStudio-Slim-Portable.zip` | Windows; keep the entire extracted folder, including `_internal`, together. | `PlaguesVoiceStudio030Experimental.exe`. |
-| `PlaguesVoiceStudio-1.0.0rc2-Linux-x86_64-Portable.tar.gz` | Native x86-64 Linux with the artifact's declared glibc floor. The local Debian 13 RC2 build requires 2.41; read hosted CI build metadata separately. System audio/Qt libraries required. | `start-voice-studio.sh` in the extracted folder. |
-| `plagues-voice-studio_1.0.0~rc4-1_amd64.deb` | Debian 13 amd64; APT resolves declared dependencies. Internal version is `1.0.0~rc2-1`. | `plagues-voice-studio` or the application menu. |
+| `PlaguesVoiceStudio-1.0.0rc1-Linux-x86_64-Portable.tar.gz` | Native x86-64 Linux, glibc 2.39 or newer; Ubuntu 24.04 build baseline, Debian 13 first target. System audio/Qt libraries required. | `start-voice-studio.sh` in the extracted folder. |
+| `plagues-voice-studio_1.0.0.rc1-1_amd64.deb` | Debian 13 amd64; APT resolves declared dependencies. Internal version is `1.0.0~rc1-1`. | `plagues-voice-studio` or the application menu. |
 
-For historical RC1, Linux packages were added to its release after the original Windows build. Their source includes Linux packaging fixes at `e07bbf8` and `1b906cb`; the release's original RC tag and Windows downloads were not rebuilt by that addition. An RC label shared by both platforms does not imply identical binary provenance.
+The Linux packages were added to the RC release after the original Windows build. Their source includes Linux packaging fixes at `e07bbf8` and `1b906cb`; the release's original RC tag and Windows downloads were not rebuilt by that addition. An RC label shared by both platforms does not imply identical binary provenance.
 
 No macOS, ARM, Android, Alpine/musl or older-glibc package is established by this source/release evidence. The Debian package is not evidence of acceptance on every Debian-derived distribution. Source installation metadata permits Python `>=3.11,<3.13`; the pinned release build scripts specifically require Python 3.12. Frozen application packages do not require a separate system Python for the host GUI.
 
-Sources: [installer OS/architecture and install identity](https://github.com/kaotickj/plagues-voice-studio/blob/main/installer.iss), [Linux instructions](https://github.com/kaotickj/plagues-voice-studio/blob/main/LINUX.md), [Python metadata](https://github.com/kaotickj/plagues-voice-studio/blob/main/pyproject.toml).
+Sources: [installer OS/architecture and install identity](https://github.com/kaotickj/plagues-voice-studio/blob/fa33c43586dfc754f38841a90947db0ba98da125/installer.iss), [Linux instructions](https://github.com/kaotickj/plagues-voice-studio/blob/fa33c43586dfc754f38841a90947db0ba98da125/LINUX.md), [Python metadata](https://github.com/kaotickj/plagues-voice-studio/blob/fa33c43586dfc754f38841a90947db0ba98da125/pyproject.toml).
 
 ## Verify downloads
 
@@ -30,7 +30,7 @@ Download the checksum manifest that belongs to the package. Windows uses `SHA256
 Windows PowerShell, for a single installer:
 
 ```powershell
-Get-FileHash .\PlaguesVoiceStudio-Setup-1.0.0rc4.exe -Algorithm SHA256
+Get-FileHash .\PlaguesVoiceStudio-Setup-1.0.0rc1.exe -Algorithm SHA256
 ```
 
 Compare the complete returned value with the matching line in the release's manifest. Linux, after downloading the files listed in its manifest:
@@ -55,13 +55,13 @@ The historical `030Experimental` executable and installation-folder names are in
 After verifying the `.deb`, install it through APT so dependencies are resolved:
 
 ```sh
-sudo apt install './plagues-voice-studio_1.0.0~rc4-1_amd64.deb'
+sudo apt install ./plagues-voice-studio_1.0.0.rc1-1_amd64.deb
 plagues-voice-studio
 ```
 
 Run the application as the normal user. Program files live in `/usr/lib/plagues-voice-studio`; the wrapper is `/usr/bin/plagues-voice-studio`. The package provides an application-menu entry and icon. It does not configure background services, download weights or install optional Python environments.
 
-Use the actual asset filename and matching manifest. The older RC1 public filename used a dot; RC2's package version is `1.0.0~rc2-1`, retaining Debian prerelease ordering before a corresponding final `1.0.0-1`.
+The published asset filename uses a dot where the Debian version's tilde would appear. The package internally retains Debian prerelease ordering: `1.0.0~rc1-1` sorts before a corresponding final `1.0.0-1`.
 
 Remove the application with:
 
@@ -69,9 +69,9 @@ Remove the application with:
 sudo apt remove plagues-voice-studio
 ```
 
-Removal affects packaged program files. Per-user models, voices, recordings and settings remain in their own locations. Preserve a backup before upgrades. One actual Debian RC1-to-RC2 upgrade retained the existing five-entry reference library and verified scoped metadata/personal state; this does not certify every profile. Package rollback does not by itself restore user edits or settings.
+Removal affects packaged program files. Per-user models, voices, recordings and settings remain in their own locations. Preserve a backup before upgrades even though seeded-data preservation has historical acceptance coverage. No rollback command that restores user data is included.
 
-Source: [Debian package paths, dependencies and desktop entry](https://github.com/kaotickj/plagues-voice-studio/blob/main/scripts/package_linux_deb.py).
+Source: [Debian package paths, dependencies and desktop entry](https://github.com/kaotickj/plagues-voice-studio/blob/fa33c43586dfc754f38841a90947db0ba98da125/scripts/package_linux_deb.py).
 
 ## Linux portable setup
 
@@ -80,7 +80,7 @@ The portable requires system multimedia and Qt/X11 libraries. On the documented 
 ```sh
 sudo apt update
 sudo apt install ffmpeg libsndfile1 libegl1 libgl1 libopengl0 libpulse0 libasound2t64 libxkbcommon-x11-0 libxcb-cursor0 libxcb-icccm4 libxcb-keysyms1 libxcb-shape0 libxcb-xinerama0 libxcb-xkb1 libxcb-randr0 libxcb-render-util0 libxcb-image0
-tar -xzf PlaguesVoiceStudio-1.0.0rc2-Linux-x86_64-Portable.tar.gz
+tar -xzf PlaguesVoiceStudio-1.0.0rc1-Linux-x86_64-Portable.tar.gz
 cd PlaguesVoiceStudio030Experimental
 ./start-voice-studio.sh
 ```
@@ -111,7 +111,7 @@ Windows release build, with Python 3.12, Git and Inno Setup 6 available:
 
 The retained `-FullOffline` build option concerns the four Chatterbox variants only. It does not install Qwen, IndexTTS or Kokoro environments. A full-offline bundle is a separate distribution decision with size/license checks; it is not one of the standard model-on-demand downloads described above.
 
-Linux x86-64 release build, on the documented Ubuntu 24.04 baseline with Python 3.12 and native build tools:
+Linux x86-64 source build with Python 3.12 and native build tools. Record the actual build host and glibc requirement; the RC1 portable baseline does not establish the ABI of a newly built RC4 package:
 
 ```sh
 bash scripts/build_linux.sh
@@ -124,6 +124,6 @@ Next: [Engine setup](https://github.com/kaotickj/plagues-voice-studio/wiki/Engin
 
 ## Bethesda platform boundary
 
-Full Bethesda LIP/XWM/FUZ production is Windows-only. RC2 removes the Linux production tab/handoff actions and excludes that UI module from Linux packaging. Ordinary WAV/MP3 export, portable format/project helpers and saved project data remain. Wine is not integrated or validated.
+Current RC4 source exposes Bethesda export and audio handoffs on Windows and Linux. Linux requires explicitly configured Wine, an initialized dedicated prefix, legitimate user-supplied Windows conversion tools and native FFmpeg. It is not a native port of Bethesda's utilities and does not install them automatically. See [Export and Bethesda](https://github.com/kaotickj/plagues-voice-studio/wiki/Export-and-Bethesda) and the [Linux dependency guide](https://github.com/kaotickj/plagues-voice-studio/blob/fa33c43586dfc754f38841a90947db0ba98da125/BETHESDA_LINUX.md).
 
-The older platform-gate result had 121 targeted tests. RC2 now has local Linux frozen/archive and actual Debian upgrade evidence; new hosted CI, actual Windows converters and game acceptance remain separate gates. See [Bethesda workflow](https://github.com/kaotickj/plagues-voice-studio/wiki/Export-and-Bethesda) and [revision-specific test evidence](https://github.com/kaotickj/plagues-voice-studio/wiki/Testing-and-Provenance#local-audit-candidate--separate-from-published-packages).
+PR #14 is merged, but no public RC4 installer was verified. A successful local package/install check does not establish every clean machine or a downloadable release. Check [Supported versions](https://github.com/kaotickj/plagues-voice-studio/wiki/Supported-Versions) before replacing an installed copy.

@@ -1,52 +1,67 @@
 # Testing and provenance
 
-**October 26 RC4 update:** locally installed application revision `2746de5dd41a87bd0eec6f596f95b7cde3399973`. Original English Chatterbox completed reference-conditioned ROCm GPU speech through the vocoder; the Plague audition and actual settings restart persistence are accepted by the creator. Current experience is accepted pending Index installation. The new Linux Index environment, verified models, installed-adapter import and offline frontend passed; a short reference-conditioned GPU render passed through the vocoder, with short-sample listening accepted by the creator. Reviewed README/wiki drafts are accepted, with factual release/backend amendments in progress. The dated RC2/RC1 evidence below does not qualify final RC4 Windows/Linux release binaries. Publication remains held.
-
-
 [Wiki home](https://github.com/kaotickj/plagues-voice-studio/wiki/Home) · [Version matrix](https://github.com/kaotickj/plagues-voice-studio/wiki/Supported-Versions) · [Release and support](https://github.com/kaotickj/plagues-voice-studio/wiki/Release-and-Support) · [Troubleshooting](https://github.com/kaotickj/plagues-voice-studio/wiki/Troubleshooting-and-Accessibility)
 
-Documentation update: **October 25, 2026**, tracking RC2. Current local application qualification belongs to `ebb921addeb59193565bbf296888a933ab12bdb8`; older RC1/audit results remain dated below. The forthcoming final release commit changes documentation/CI only and retains identical application code. Local results do not assert future hosted CI or upload success.
-
-## RC2 local qualification and user acceptance
-
-| Evidence | Recorded result | Scope and limits |
-|---|---|---|
-| EBB source, Python 3.12 CPU environment | **458 passed, 1 skipped, 17 subtests passed** | Source regression coverage. The Windows-specific skipped work is not a pass. |
-| EBB frozen Linux application | **53 runtime checks**, no-audio UI checks passed | Native startup/import/UI contracts; no-audio smoke does not establish physical playback or every desktop. |
-| RC2 portable and Debian archives | **23 portable** and **45 DEB** checks passed | Exact local artifacts, embedded EBB provenance and package structure. Separate from hosted release jobs. |
-| Actual Debian RC1-to-RC2 upgrade | **47 scoped metadata/plugin files backed up**; existing five reference records/paths and reviewed personal state preserved | Actual tested host/upgrade only. The five-entry Debian index remained byte-identical; this is not fresh-machine or universal downgrade acceptance. |
-| Original English blind listening | CFG 0.3 preferred over 0.5 for built-in and approved custom voices on one **138-character passage, seed 731** | Perceived naturalness preference for those files. It does not prove pronunciation accuracy, every word, other texts/voices or universal quality. |
-| Installed RC2 manual use | User reported faster, concise/natural behavior and verified restart persistence | Setup-specific user feedback, not a controlled latency or acoustic benchmark. |
-
-Natural Narration packages the tested CFG 0.3 choice as an **opt-in Original English profile**. Other profile settings remain at the fixed neutral values; Current settings and Clear Narration defaults are preserved. Preview/selection metadata and capability restrictions also have synthetic regression coverage.
-
-The established Windows and Linux release workflows are intended to build the final documentation/CI-only commit. The planned [v1.0.0rc2 release](https://github.com/kaotickj/plagues-voice-studio/releases/tag/v1.0.0rc2) must not be treated as fully available until all jobs and matching uploads finish. Actual release commit/run links will be recorded after completion. No future CI pass is claimed here.
-
-Fresh-machine onboarding, broad optional-engine/model/device speech, Windows converters and in-game acceptance remain separate gates. A successful actual Debian upgrade does not close them.
+Reviewed **November 8, 2026**. The current merged source is [`fa33c43586dfc754f38841a90947db0ba98da125`](https://github.com/kaotickj/plagues-voice-studio/tree/fa33c43586dfc754f38841a90947db0ba98da125) (**1.0.0rc4**); the newest published Voice Studio download remains **v1.0.0rc1**, marked prerelease. RC2 is an unpublished draft. Source, local packages and public downloads must not be treated as the same artifact.
 
 ## Evidence labels
 
 | Label | Meaning |
-|---|---|
-| Source/UI inspection | Behavior derived from code, widget labels, validation and test definitions at the pinned commit. No runtime success is implied. |
-| Historical recorded test | A result written in repository validation documents or published release notes. Its date, platform and build matter; not rerun by this documentation task. |
-| Mocked / synthetic test | Test doubles, generated fixtures or simulated external tools exercise a contract. They cannot establish actual downloads, model compatibility, listening quality or game behavior. |
-| Current read-only observation | Release metadata, repository flags or local plugin manifests read during this task; no inference or live-app workflow was exercised. |
-| Pending acceptance | Required real-world verification for which adequate current evidence is not available. |
+| --- | --- |
+| Source/UI inspection | Behavior derived from pinned code, labels, validation and tests, not a runtime success claim. |
+| Historical recorded test | A dated result in repository/release records; its platform, runtime and revision matter. |
+| Mocked or synthetic test | Fixtures exercise contracts, not real downloads, codec audio, listening or game behavior. |
+| Real-tool check | The actual external executable ran and its output was checked; still not in-game acceptance. |
+| Local installed qualification | A result on one creator machine, not a public release or universal hardware claim. |
+| Pending acceptance | Verification not established by the available evidence. |
 
-## Historical October 23 documentation audit
+## What this wiki update did
 
-- Fetched current public source into an isolated checkout; the release audit's working checkout and its local code edits were not copied into the baseline or modified.
-- Inspected committed application UI, engine adapters, model handling, plugin packaging, tests and validation records with two scoped documentation workers.
-- Read GitHub release metadata, the annotated RC tag target and repository flags. An initial snapshot reported Wiki and Issues disabled. After the maintainer enabled features, a follow-up API read reported `has_wiki: true`, `has_issues: true` and `has_discussions: true`. The authenticated prepublication check displayed **Create the first page**; the Wiki was uninitialized at that check.
-- Read installed character-plugin manifests without loading their executable code. Their local presence is separate from shipped package content.
-- Validated documentation navigation, local/repository link destinations, source permalink paths/line bounds, examples and archive contents. The handoff includes the exact check output.
+- Read all 15 existing pages and navigation from wiki revision `82e405c8ae7eb359aff1930348cb267bd9929700`.
+- Compared the October 23 baseline with merged RC4 source, including model handling, narration profiles, GPU adapters, plugin contracts, export metadata, storage and packaging records.
+- Rechecked release metadata and exact-main workflow/check results through GitHub. The wiki is initialized and populated; the old “Create the first page” observation described an earlier prepublication check only.
+- Reconciled the merged Linux export work with the exact candidate commit, workflow and validation report, keeping source/installed evidence separate from public releases.
+- Checked wiki navigation, source file references, Markdown/code-fence structure and whitespace before publication.
 
-**Not performed by the October 23 wiki task:** dependency installation, model downloads/generation, playback, installed-app changes or Windows/game acceptance. That documentation environment lacked the listed test/ML packages and claimed no source-suite run. These historical limits do not describe the separate October 25 RC2 qualification above. The present wiki edit likewise runs no app, model or GUI workflow.
+**Not performed by this wiki update:** model/runtime installation, model downloads, speech generation, GPU inference, audible playback, application installation, game deployment, converter execution or new app screenshots. The candidate validation results below are recorded separately and were not rerun for this wiki update. Historical local plugin files were not re-inspected and remain version/hash scoped.
+
+## Current release and CI status
+
+GitHub release metadata checked November 8 lists public Voice Studio RC1 and the separate DJ Writer prerelease. RC2 has `draft: true` and no publication date. There is no public RC4 release in the checked list. The current README's intended RC4 asset names are not verified downloads.
+
+For the **previous main `6d52d85`**, [Windows run 40291122765](https://github.com/kaotickj/plagues-voice-studio/actions/runs/40291122765) concluded **failure**. Its isolated install/data-preservation, fresh Windows installer and release-publication jobs were **skipped**. The [Script Prep plugin run 40290422516](https://github.com/kaotickj/plagues-voice-studio/actions/runs/40290422516) passed. No new Actions run was triggered for this documentation audit, and these results must not be described as successful RC4 release qualification.
+
+After the merge, the separate [DJ Writer Windows run 42512544135](https://github.com/kaotickj/plagues-voice-studio/actions/runs/42512544135) passed at `fa33c43` and uploaded its companion installer, portable and checksums. That result is not Voice Studio release qualification.
+
+The original `v1.0.0rc1` tag resolves to `1538be7c5c67cfadc1f970145b5cd670db7910b1`. Linux assets later added to that release incorporate `e07bbf8` and `1b906cb`. The Windows tag and later Linux assets therefore have distinct provenance. Use the matching asset manifest, never a historical local-build checksum.
+
+## RC4 source and local qualification
+
+The merged source includes repairs previously described as unpublished: reachable Multilingual tokenizer repair, expanded Qwen offline-file checks, Index shared-checkpoint fallback, host operation guards, narrower Nano/Turbo acquisition and exact Export Library script handling. Nano/Turbo readiness also requires tokenizer files. These are implementation improvements, not proof of a fresh model acquisition or every runtime's compatibility.
+
+Current narration includes optional profiles, selected passages, no-audio render-plan preview, English clock preparation and separate original/prepared text/effective settings. The recorded Natural Narration listening preference was bounded to two short voice comparisons; it does not prove better quality for every passage.
+
+[RC4 release notes](https://github.com/kaotickj/plagues-voice-studio/blob/fa33c43586dfc754f38841a90947db0ba98da125/RELEASE_NOTES_1.0.0rc4.md) and the [IndexTTS installation record](https://github.com/kaotickj/plagues-voice-studio/blob/fa33c43586dfc754f38841a90947db0ba98da125/INDEXTTS_INSTALLATION.md) describe:
+
+- Real Original English Chatterbox AMD ROCm speech including reference conditioning and vocoder execution, creator audition acceptance and settings persistence on the tested Debian installation.
+- One short IndexTTS 2.5 Linux ROCm render through the installed adapter and observed BigVGAN GPU execution. The 4.23-second reference-conditioned WAV was finite and accepted by the creator.
+- The instrumented cold Index run took 119.66 seconds overall, peak process RSS 8.70 GiB and peak Torch GPU allocation 6.04 GiB. There was no CPU comparison; these are not speedup, universal resource or acoustic-quality claims.
+
+Nano/Turbo/Multilingual GPU speech, Linux Qwen speech on this RC4 stack and native Vulkan Qwen speech were not qualified by those tests. Index native Vulkan Generate remains disabled. Fresh Windows setup of the pinned Index revision remains unqualified. Source documents contain older “unpublished”/“uninstalled” wording; their historical preparation state does not override the current merge/release distinctions above.
+
+## Merged Linux Bethesda source
+
+[PR #14](https://github.com/kaotickj/plagues-voice-studio/pull/14) was merged November 8, 2026 at 18:57:16 UTC. Current main is `fa33c43586dfc754f38841a90947db0ba98da125`; its source tree matches tested feature head `0aaeb57b9d65b2aab47d22352ef779406a7d8c2d`. The change retains RC4 features and carried-forward runtime patches, with manual GPU scheduling and no artificial CPU-thread/RAM/VRAM caps. No public RC4 release is verified.
+
+Recorded qualification is **765 passed, 1 skipped, 17 subtests passed**, frozen runtime/Qt checks and **101 source comparisons**. The local Debian package was installed and its source, four runtime modules and 60 existing user-state files checked. This is one-machine acceptance. Voice Studio PR CI was deliberately skipped and is not a passing release check.
+
+The pinned [Linux validation record](https://github.com/kaotickj/plagues-voice-studio/blob/fa33c43586dfc754f38841a90947db0ba98da125/BETHESDA_LINUX_VALIDATION.md) distinguishes **four real Wine exports** (official Fallout 4; FaceFXWrapper Fallout 4, Skyrim and Skyrim SE) from **three native-process failure controls** (exit-zero/missing output, timeout, cancellation). The latter use harmless local processes in place of the LIP tool and do not validate Wine process-tree cancellation. Real exports used Debian 13 / Python 3.12.14 / GE-Proton 11-11 Wine 11.0 staging and a new disposable prefix/staging mod. FUZ round-tripped exactly and real xWMA decoded to non-silent 44.1 kHz mono audio, including paths with spaces.
+
+These results do **not** establish native Windows execution, fresh-machine setup, other Wine builds, WMAEncodeRS Wine compatibility, actual game dialogue or lip animation. Every export generates fresh LIP; there is no imported-LIP mode or native xWMA codec fallback. See [Export and Bethesda](https://github.com/kaotickj/plagues-voice-studio/wiki/Export-and-Bethesda) and [complete setup/licensing](https://github.com/kaotickj/plagues-voice-studio/blob/fa33c43586dfc754f38841a90947db0ba98da125/BETHESDA_LINUX.md).
 
 ## Historical speech and packaging evidence
 
-The following are recorded results, not fresh executions:
+The following records are retained as history, not rerun by this wiki update and not relabeled as RC4 results:
 
 | Record | What it reports | What it does not prove |
 |---|---|---|
@@ -56,69 +71,22 @@ The following are recorded results, not fresh executions:
 | [Kokoro validation](https://github.com/kaotickj/plagues-voice-studio/blob/5b3ed5e7a811e7950820359a3b91ce45dcb810aa/KOKORO_VALIDATION.md) | Windows preset CPU/DirectML execution and profiling on the tested Radeon system. | Reference cloning, DirectML on Linux, other GPUs or a fresh environment installer. |
 | [GPU audit](https://github.com/kaotickj/plagues-voice-studio/blob/5b3ed5e7a811e7950820359a3b91ce45dcb810aa/GPU_MODEL_AUDIT.md) | Isolated experimental model/backend results, with explicit failures and limitations. | That every probe is integrated into supported Studio menus or shipped. |
 
-Repository records contain a chronology of builds and may contradict earlier sections because later work superseded them. The public release notes and their Linux addendum are newer than some source documentation. Use the exact artifact's checksum and provenance; never substitute a historical local-build digest.
+The October audit recorded [Windows run 39868121743](https://github.com/kaotickj/plagues-voice-studio/actions/runs/39868121743) passing at `5b3ed5e`. In [Linux run 39868121845](https://github.com/kaotickj/plagues-voice-studio/actions/runs/39868121845), build and Debian lifecycle jobs passed but fresh extraction/GUI startup was cancelled. Earlier [run 39558162073](https://github.com/kaotickj/plagues-voice-studio/actions/runs/39558162073) at `1b906cb` was reported as fully successful with the identical source tree. These old checks do not qualify current main.
 
-At the October 23 audit, remote CI was read directly: [Windows run 39868121743](https://github.com/kaotickj/plagues-voice-studio/actions/runs/39868121743) completed successfully for `5b3ed5e`. In [Linux main run 39868121845](https://github.com/kaotickj/plagues-voice-studio/actions/runs/39868121845), build and Debian install/reinstall/removal succeeded, while **Fresh Linux extraction and GUI startup** was cancelled. The separate audit established that [earlier fully successful run 39558162073](https://github.com/kaotickj/plagues-voice-studio/actions/runs/39558162073), at `1b906cb`, used an identical source tree. Do not describe every current-main Linux job as passed. None of these build/lifecycle checks establishes fresh optional-model installation.
+## Historical October source audit
 
-The original annotated `v1.0.0rc1` tag resolves to commit `1538be7c5c67cfadc1f970145b5cd670db7910b1`. Later Linux assets on that release incorporate the `e07bbf8` and `1b906cb` changes. That RC1 `main` snapshot was a documentation baseline, not proof that all RC1 assets were built from the same commit.
+| Revision / artifact | Recorded result | Boundary |
+| --- | --- | --- |
+| `486d618ca016d22b4d433687faa595b5c297a3a1` | 342 passed, 1 skipped, 4 subtests; Python 3.12.15 source-overlay GUI including exact script/clipboard/stale-preview checks | Existing installed dependencies, not a new frozen package; Windows cancellation skip. |
+| `2ca0f765b6c88a38d662e872d47b9012b08ffe4c` | 121 unique targeted cases plus Linux source-overlay GUI for the Windows-only Bethesda gate | Windows branches/spec rules simulated; no real converters or game check in that audit. |
+| Focused `b072544b1326c0959b77654c406d9c969c00428b` payload | 53 embedded-module tests plus workspace frozen/rollback rehearsal | Only three readiness repairs, not later operation/download/platform changes; actual installation was not established by that record. |
 
-## Historical RC1 model-installation coverage and gaps
+The 342-test run is not reassigned to `2ca0f76`. Its final 121 targeted cases were 101 unaffected cases plus 20 corrected cases, after one obsolete assertion was removed and a real Qt busy-close case added. Thirteen recorded candidate hashes were matched in the earlier reconciliation. The 65 Bethesda cases at `486d618` used real FFmpeg on synthetic WAVs and real application packing, but simulated FaceFX/LIP/xWMA packets. No playable codec or game acceptance was established there.
 
-| Source tests inspected | Coverage | Remaining real acceptance |
-|---|---|---|
-| [test_model_downloads.py](https://github.com/kaotickj/plagues-voice-studio/blob/5b3ed5e7a811e7950820359a3b91ce45dcb810aa/tests/test_model_downloads.py) | Required nonempty files, cancellation between files, fake Hugging Face transfers, fake Qwen subprocess completion and complete/incomplete synthetic cache snapshots. | Actual network transfer, disk use, interruption/resume, service changes, permission failures and usable inference after a fresh install. |
-| [test_tokenizer_assets.py](https://github.com/kaotickj/plagues-voice-studio/blob/5b3ed5e7a811e7950820359a3b91ce45dcb810aa/tests/test_tokenizer_assets.py) | Small fixture archive verification, checksum/member rejection, cancellation, local tokenizer setup and backend repair without replacing weights. | The GUI Download button is not exercised by the backend repair test; real asset retrieval and full new-user Multilingual onboarding need acceptance. |
-| [test_optional_engines.py](https://github.com/kaotickj/plagues-voice-studio/blob/5b3ed5e7a811e7950820359a3b91ce45dcb810aa/tests/test_optional_engines.py) | Fake runner protocol, metadata, paths, environment isolation, validation and cancellation contracts. | Actual upstream dependency installation or compatibility; fresh IndexTTS shared-checkpoint setup; real inference. |
-| [test_kokoro.py](https://github.com/kaotickj/plagues-voice-studio/blob/5b3ed5e7a811e7950820359a3b91ce45dcb810aa/tests/test_kokoro.py) | Kokoro configuration/preset/adapter contracts and runtime choices. | A fresh download+runtime setup on each target platform and hardware. |
-| [test_linux_deb_packaging.py](https://github.com/kaotickj/plagues-voice-studio/blob/5b3ed5e7a811e7950820359a3b91ce45dcb810aa/tests/test_linux_deb_packaging.py) and [Linux workflow](https://github.com/kaotickj/plagues-voice-studio/blob/5b3ed5e7a811e7950820359a3b91ce45dcb810aa/.github/workflows/linux-build.yml) | Packaging identity and acceptance-job definition; release notes report actual package lifecycle checks. | A definition alone is not a passing workflow result; installer startup does not install or validate all models. |
+The old Nano manifest analysis estimated 1,942,099,748 requested bytes and 4 GiB planning space for the full candidate, versus 2,998,584,368 bytes and 6 GiB for the focused/older catalogue. These were manifest-derived plans, not downloads, enforced quotas or current upstream-size guarantees. Old local audit revisions are retained for traceability, not recommended installation targets. Their repaired behavior has since reached merged source.
 
-The following RC1 source-derived problems were forwarded to the separate audit and are repaired in RC2; their original evidence is retained:
+## Model, GUI and production acceptance still differ
 
-1. **Multilingual repair action:** [`chatterbox_status`](https://github.com/kaotickj/plagues-voice-studio/blob/5b3ed5e7a811e7950820359a3b91ce45dcb810aa/src/chatterbox_studio/model_downloads.py#L91) can return a tokenizer-repair instruction, while [`ModelManager._show_model`](https://github.com/kaotickj/plagues-voice-studio/blob/5b3ed5e7a811e7950820359a3b91ce45dcb810aa/src/chatterbox_studio/model_manager.py#L149) enables Chatterbox Download only for `Download available`. The backend test does not prove this GUI path works.
-2. **Fresh IndexTTS shared checkpoints:** the [setup script](https://github.com/kaotickj/plagues-voice-studio/blob/5b3ed5e7a811e7950820359a3b91ce45dcb810aa/scripts/setup_index_windows.ps1#L15) defaults to shared model storage, while [configuration validation](https://github.com/kaotickj/plagues-voice-studio/blob/5b3ed5e7a811e7950820359a3b91ce45dcb810aa/src/chatterbox_studio/optional_engines.py#L99) expects repository-local `checkpoints/config.yaml` before the later shared fallback. This is a source-derived fresh-setup risk, not a download failure reproduced here.
+Current tests cover required files and fake transfer completion, tokenizer archive/hash rejection, local repair, optional-process protocol/isolation/cancellation, profiles, text preparation, UI lifecycle, packaging and safe destinations. They intentionally do not download every model or install every external runtime. A successful GUI/no-audio diagnostic does not verify physical playback, every display/assistive technology or actual synthesis.
 
-The release audit also reproduced **Qwen false readiness**: the Model Manager's four-file cache heuristic omits processor/tokenizer files needed by [offline source selection](https://github.com/kaotickj/plagues-voice-studio/blob/5b3ed5e7a811e7950820359a3b91ce45dcb810aa/optional_engine_runner.py#L178). It identified asymmetric busy guards that can allow overlapping host operations, and added a missing GUI exact-script/clipboard/stale-preview gate. The local repairs are committed in `486d618` and inherited by `2ca0f76`. At that audit they were **not part of the pinned RC1 public source or a newly verified installed application**. RC2 now includes these repairs; the old audit still does not establish fresh model acquisition or generation. The revision-specific audit results below separate source validation from package acceptance.
-
-## Other limits
-
-- [Bethesda fixtures](https://github.com/kaotickj/plagues-voice-studio/blob/5b3ed5e7a811e7950820359a3b91ce45dcb810aa/tests/conftest.py#L1) contain structural xWMA packet bytes, not real encoded audio. Conversion tests simulate external tools. Real tools and in-game voice/lip acceptance remain open.
-- [GUI smoke code](https://github.com/kaotickj/plagues-voice-studio/blob/5b3ed5e7a811e7950820359a3b91ce45dcb810aa/src/chatterbox_studio/ui_smoke_test.py) exercises window/plugin/dialog lifecycle with temporary settings and no generation. It does not establish every user's window manager, focus behavior, screen-reader support or physical audio output.
-- Plugin manifest presence establishes discovery eligibility, not writer/model performance. Locally installed character plugins are not evidence of host distribution contents.
-- Voice startup/queue latency needs measured triage. No fix, performance target or universal render time is claimed by these pages.
-
-## Recording a future acceptance result
-
-Keep each result tied to the exact app artifact, checksum, source/build provenance, operating system, engine/runtime/model revisions, whether models were pre-cached, operation performed, log/report and output validation. Mark whether the test was mocked, offline with cached assets, a real fresh install, or user listening/in-game acceptance. Record failures and skipped work as explicitly as passes.
-
-A planned installer that handles more setup needs fresh-machine dependency and model onboarding evidence before the README can describe that automation as working. Do not mark fresh model-install acceptance complete merely because a build, GUI launch or cache check passed.
-
-
-## Local audit candidate — separate from published packages
-
-This section preserves the October 23 audit identities and counts. Its then-current remote `main` was `5b3ed5e7a811e7950820359a3b91ce45dcb810aa`; these historical local stages precede RC2. Retained pinned links refer to that RC1 baseline, while current RC2 behavior/evidence is described above.
-
-| Revision / artifact | Recorded acceptance | Limits |
-|---|---|---|
-| Earlier full source fixes `486d618ca016d22b4d433687faa595b5c297a3a1` | Python 3.12.15 source overlay: **342 passed, 1 skipped, 4 subtests passed**, plus actual Qt GUI smoke including Export Library exact script/clipboard/stale-preview checks | Existing installed dependencies reused. The skipped case requires Windows cancellation. This is not a new frozen distribution or a test of later platform-gate changes. |
-| Historical platform-gate candidate `2ca0f765b6c88a38d662e872d47b9012b08ffe4c` | Windows-only Bethesda production gate; **121 unique targeted cases passed** and actual Linux Python 3.12 source GUI smoke passed | Windows branches/spec rules were simulated on Linux. No native Windows runtime, freshly rebuilt platform-gated package, real converters or in-game acceptance. |
-| Separate focused payload `b072544b1326c0959b77654c406d9c969c00428b` | **53 embedded-module tests**, frozen GUI/runtime checks and workspace install/rollback rehearsal reported | Only Multilingual repair reachability, Qwen offline completeness and Index shared checkpoints. No new busy guards, download allowlist or platform gate. Actual production installation remains unverified. |
-
-The earlier 342-test result is **not relabeled as a full run at `2ca0f76`**. The gate's first targeted run had 119 passes and one obsolete implementation-string assertion failure. That assertion was removed and a real Qt busy-close test added; the two corrected files then passed 20 cases. The unique final total is 101 unaffected cases plus 20 corrected cases = **121**, without double-counting reruns. Original failure reports are retained. All 13 recorded candidate file hashes were independently matched to the local committed snapshot during documentation reconciliation.
-
-These checks use a source overlay of owned application code plus existing compiled Python 3.12 libraries. No model acquisition, inference, audible playback, dependency installation or production application change occurred in these source checks. A writable isolated XDG cache was required for focused runtime checking; its earlier NumBA-cache error was reproduced on the original binary and attributed to harness permissions. These are test-method details, not evidence that a fresh installer works.
-
-The local source repairs cover Multilingual repair-button access, Qwen offline processor/tokenizer readiness, Index shared-checkpoint fallback, symmetric operation guards, narrower Nano/Turbo acquisition and exact Export Library preview/copy coverage. At the audited Nano model manifest revision, the full candidate's requested files total **1,942,099,748 bytes**, with a **4 GiB planning allowance**. The separate focused/older catalog retains **2,998,584,368 bytes** and a **6 GiB allowance**. No model was acquired in this audit; these allowances are plans, not enforced quotas or measured downloads.
-
-### Windows-only Bethesda production
-
-Full LIP/XWM/FUZ production uses Windows FaceFX/xWMA utilities. WMAEncodeRS is an alternative encoder but still requires Windows Media Format (`wmvcore.dll`); FaceFXWrapper targets Win32 and needs separately supplied Fonix resources. See [Microsoft xWMA documentation](https://github.com/microsoft/DirectXTK/wiki/XWBTool), [WMAEncodeRS requirements](https://github.com/MSIVST/WMAEncodeRS), and [FaceFXWrapper's project](https://github.com/Nukem9/FaceFXWrapper/blob/master/FFXW32/FFXW32.vcxproj).
-
-The historical RC1 baseline could still show Bethesda controls on Linux. The `2ca0f76` gate, retained in RC2, removes those non-Windows production controls while preserving ordinary WAV/MP3 exports and portable helpers. RC2 has local Linux frozen/package qualification; actual Windows converters and in-game behavior remain unverified. Wine is not integrated or validated.
-
-At `486d618`, **65 Bethesda cases** passed: export (6), validation (47), widgets (12). They exercise real FFmpeg conversion of synthetic valid WAVs, real application FUZ packing/reading and preservation/handoff behavior. FaceFX, Fonix resources, LIP motion and encoded packet output are simulated. Structural xWMA fixtures are not real playable codec audio. The later 121-case gate includes the relevant platform/export/lifecycle fixtures; neither count establishes genuine Windows tool execution, Creation Kit playback, actor assignment or in-game lip sync.
-
-### Remaining acceptance and evidence location
-
-Remaining gates include final hosted Windows/Linux release jobs and uploads, fresh-machine installation, broader real model acquisition/optional-runtime onboarding, Windows FaceFX/Fonix/xWMA execution and in-game output. Local RC2 package/upgrade and bounded listening results above close only their stated scopes. The mostly automatic installer remains a design and verification goal, not a delivered promise. No test result authorizes new model downloads, GPU work, app installation or Actions pushes.
-
-Detailed audit receipts remain in the separate review archive. This Wiki summarizes their revision-specific results; private paths, voice recordings, presets and raw user data are excluded. The retained reports include the committed platform-gate hashes, GUI result, earlier source suite, focused payload and remaining acceptance gates.
+Keep each future result tied to the exact artifact/checksum, source revision, OS, engine/runtime/model pins, fresh versus cached assets, operation, logs and output checks. State whether it was mocked, real-tool, fresh install, speech/listening or in-game acceptance. Record failures/skips as explicitly as passes. Preserve private scripts, recordings, presets and personal paths outside public reports.
