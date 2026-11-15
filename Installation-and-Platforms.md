@@ -4,6 +4,16 @@
 
 Plague's Voice Studio is created by **KaotickJay**. This page distinguishes the published `1.0.0rc1` downloads from merged `1.0.0rc4` source `fa33c43586dfc754f38841a90947db0ba98da125`, reviewed November 8, 2026. RC2 is an unpublished draft; no public RC4 installer was verified. An available package, a successful startup, a configured engine, and successful speech generation are separate checks. See [testing provenance](https://github.com/kaotickj/plagues-voice-studio/wiki/Testing-and-Provenance) before treating a platform as production accepted.
 
+## November 15 availability check
+
+The public RC1 Windows setup EXE remains available. The RC2 Windows installer
+was built at `8ed5d5a` on October 25 and is still a draft asset, with an unexpired
+Actions installer artifact. Neither is a build of the newer RC4/Speak As feature
+source. No latest-feature Windows/Linux installer was produced by the source
+push. Use the public package table below for actual downloads, and
+[the feature README](https://github.com/kaotickj/plagues-voice-studio/blob/49e0cf9d74e662a85f087e41014969306ba58fed/README.md) for development status.
+
+
 ## Choose a package
 
 Use the official [v1.0.0rc1 release](https://github.com/kaotickj/plagues-voice-studio/releases/tag/v1.0.0rc1). The standard downloads omit AI model weights and optional engine environments. Installing the application does not make Qwen, IndexTTS or Kokoro ready to generate speech.

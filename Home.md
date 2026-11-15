@@ -1,10 +1,22 @@
 # Plague's Voice Studio wiki
 
-Created by **KaotickJay (Kaotick Jay)**. Reviewed **November 8, 2026** against [RC4 source commit `fa33c43`](https://github.com/kaotickj/plagues-voice-studio/tree/fa33c43586dfc754f38841a90947db0ba98da125). The newest published Voice Studio download is still **v1.0.0rc1**, a prerelease. The current source identifies itself as **1.0.0rc4**; source features are not automatically present in the RC1 packages.
+Created by **KaotickJay (Kaotick Jay)**. Status checked **November 15, 2026**.
+The latest published Voice Studio download is **v1.0.0rc1**, a prerelease.
+An older RC2 Windows installer exists in an unpublished draft. There is no
+published RC4 or stable release and no installer for the latest feature push.
 
-[Supported versions](https://github.com/kaotickj/plagues-voice-studio/wiki/Supported-Versions) separates public downloads, current source and the merged Linux Bethesda work. RC2 remains an unpublished draft; no public RC4 installer is established by the release metadata checked for this update.
+Merged main remains `fa33c43`. Newer RC4 development, including **Speak As**,
+is on `feature/linux-bethesda-export`; application source `e799e06` passed
+**905 tests, 17 subtests, three skips**. [Current README](https://github.com/kaotickj/plagues-voice-studio/blob/49e0cf9d74e662a85f087e41014969306ba58fed/README.md)
+and [release gates](https://github.com/kaotickj/plagues-voice-studio/blob/49e0cf9d74e662a85f087e41014969306ba58fed/RELEASE_READINESS.md) distinguish tested source,
+older packages and remaining acceptance. A clean Git merge is not installer or
+stable-release qualification.
 
-For basic installation, first recording and common recovery, start with the [README](https://github.com/kaotickj/plagues-voice-studio/blob/main/README.md). This wiki holds detailed configuration, workflows, plugin development and verification limits. A supported menu entry is not proof of a successful fresh install or of compatibility with every computer.
+The November 8 guides remain pinned to their reviewed main baseline unless a
+section explicitly identifies the newer feature source. Start with
+[supported versions](https://github.com/kaotickj/plagues-voice-studio/wiki/Supported-Versions),
+[installation](https://github.com/kaotickj/plagues-voice-studio/wiki/Installation-and-Platforms), or
+[Speak As development](https://github.com/kaotickj/plagues-voice-studio/wiki/Speak-As).
 
 ## Start here
 
@@ -36,6 +48,8 @@ For basic installation, first recording and common recovery, start with the [REA
 
 ## Documentation status
 
-All 15 wiki pages were reviewed against the current source, release metadata and version-specific records. Public source citations are pinned to `fa33c43`; older RC1 package evidence remains clearly historical. PR #14 was merged November 8, but source publication and one verified local installation do not establish a public RC4 binary release.
+November 15 refreshed the home/version/release/install/provenance pages and added Speak As guidance. The paragraphs below describe the earlier baseline review, not a new audit of every page.
+
+On November 8, all 15 then-current wiki pages were reviewed against that baseline source, release metadata and version-specific records. Public source citations are pinned to `fa33c43`; older RC1 package evidence remains clearly historical. PR #14 was merged November 8, but source publication and one verified local installation do not establish a public RC4 binary release.
 
 No new app screenshot, model download, speech render, listening session or game test was performed for this wiki update. The repository product screenshot is an older interface, not proof of current RC4 controls. See [Testing and provenance](https://github.com/kaotickj/plagues-voice-studio/wiki/Testing-and-Provenance).

@@ -2,7 +2,22 @@
 
 [Wiki home](https://github.com/kaotickj/plagues-voice-studio/wiki/Home) · [Supported versions](https://github.com/kaotickj/plagues-voice-studio/wiki/Supported-Versions) · [Troubleshooting](https://github.com/kaotickj/plagues-voice-studio/wiki/Troubleshooting-and-Accessibility) · [Testing provenance](https://github.com/kaotickj/plagues-voice-studio/wiki/Testing-and-Provenance)
 
-Plague's Voice Studio is created by **KaotickJay (Kaotick Jay)**. The newest published download verified November 8, 2026 is **1.0.0rc1**, a prerelease. Merged source is **1.0.0rc4**. RC2 remains a draft and RC4 has no verified public release. No general-availability date or guaranteed support period is stated in the reviewed source.
+Plague's Voice Studio is created by **KaotickJay (Kaotick Jay)**. The newest published download verified November 15, 2026 is **1.0.0rc1**, a prerelease. Merged source is **1.0.0rc4**. RC2 remains a draft and RC4 has no verified public release. No general-availability date or guaranteed support period is stated in the reviewed source.
+
+## Current development is not a stable release
+
+The newer Speak As work is published on `feature/linux-bethesda-export`, beyond
+merged main. Its source tests pass, and a read-only merge comparison found no
+conflicting main changes. That supports development integration, not a stable
+release claim. Reconcile the separate RC4 launcher/checkpoint/GPU-lock and
+smoke/packaging variants, qualify final Windows/Linux artifacts and data
+preservation, complete supported microphone/listening/runtime acceptance, and
+verify final checksums/assets. [Full current gate list](https://github.com/kaotickj/plagues-voice-studio/blob/49e0cf9d74e662a85f087e41014969306ba58fed/RELEASE_READINESS.md).
+
+The October RC2 Windows setup exists but remains a draft; no latest-feature
+Windows installer was built. No merge, release or paid build was performed by
+this documentation update.
+
 
 ## Official downloads and update checks
 
@@ -29,7 +44,7 @@ The Windows installer retains its existing identity, directory and settings iden
 - New-version startup/performance, reference fidelity and production workload acceptance must be measured on the exact installed build. A source test count is not a blanket acoustic or speed claim.
 - Installers are unsigned. Model/full-offline redistribution remains subject to upstream terms.
 
-See [current release readiness](https://github.com/kaotickj/plagues-voice-studio/blob/fa33c43586dfc754f38841a90947db0ba98da125/RELEASE_READINESS.md), [Testing and provenance](https://github.com/kaotickj/plagues-voice-studio/wiki/Testing-and-Provenance), and [Export and Bethesda](https://github.com/kaotickj/plagues-voice-studio/wiki/Export-and-Bethesda).
+See [current release readiness](https://github.com/kaotickj/plagues-voice-studio/blob/49e0cf9d74e662a85f087e41014969306ba58fed/RELEASE_READINESS.md), [Testing and provenance](https://github.com/kaotickj/plagues-voice-studio/wiki/Testing-and-Provenance), and [Export and Bethesda](https://github.com/kaotickj/plagues-voice-studio/wiki/Export-and-Bethesda).
 
 ## Reporting a useful problem
 

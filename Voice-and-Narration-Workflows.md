@@ -4,6 +4,15 @@
 
 This guide follows the UI in source commit `fa33c43586dfc754f38841a90947db0ba98da125`. See [supported versions](https://github.com/kaotickj/plagues-voice-studio/wiki/Supported-Versions) before treating a source feature as verified in a particular package. The application is created by **KaotickJay / Plagued Mods**.
 
+## Newer Speak As feature branch
+
+`feature/linux-bethesda-export` adds **Speak as…** in the reference-voice area.
+It converts a microphone take using separately configured local runtimes and
+supports permanent WAV/metadata save. This is newer than the main baseline
+used by the rest of this page and is absent from published RC1 packages.
+See [Speak As development](https://github.com/kaotickj/plagues-voice-studio/wiki/Speak-As) for controls and qualification limits.
+
+
 ## Choose the right workspace
 
 | Workspace | Use it for | Output and scope |

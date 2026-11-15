@@ -17,3 +17,5 @@
 - [Testing and provenance](https://github.com/kaotickj/plagues-voice-studio/wiki/Testing-and-Provenance)
 
 [Basic setup README](https://github.com/kaotickj/plagues-voice-studio/blob/main/README.md) · [Official releases](https://github.com/kaotickj/plagues-voice-studio/releases)
+
+- [Speak As development](https://github.com/kaotickj/plagues-voice-studio/wiki/Speak-As)

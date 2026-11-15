@@ -2,7 +2,7 @@
 
 [Wiki home](https://github.com/kaotickj/plagues-voice-studio/wiki/Home) · [Installation](https://github.com/kaotickj/plagues-voice-studio/wiki/Installation-and-Platforms) · [Engines and models](https://github.com/kaotickj/plagues-voice-studio/wiki/Engines-and-Models) · [Testing provenance](https://github.com/kaotickj/plagues-voice-studio/wiki/Testing-and-Provenance)
 
-Snapshot: **November 8, 2026**. The public **v1.0.0rc1** release is marked **prerelease**, not general availability. Menu support, published assets, historical test reports and current local observations are different evidence categories.
+Release/development snapshot refreshed **November 15, 2026**; older engine/platform rows retain their November 8 evidence. The public **v1.0.0rc1** release is marked **prerelease**, not general availability. Menu support, published assets, historical test reports and current local observations are different evidence categories.
 
 ## Versions and packages
 
@@ -12,8 +12,9 @@ Snapshot: **November 8, 2026**. The public **v1.0.0rc1** release is marked **pre
 | Voice Studio Linux 1.0.0rc1 x86-64 portable | Added to the same release October 22; glibc ≥2.39 | Release notes identify subsequent `e07bbf8`/`1b906cb` Linux changes. Linux assets are not byte-equivalent to the original Windows tag source. Runtime/GUI/extraction success is reported; broad engine/hardware acceptance remains separate. |
 | Voice Studio Debian package `1.0.0~rc1-1`, amd64 | Added October 22; Debian 13 acceptance target | Public filename `plagues-voice-studio_1.0.0.rc1-1_amd64.deb`. Install/reinstall/remove and seeded data checks are reported; not a universal desktop/inference guarantee. |
 | Current merged `main`, `fa33c43` | RC4 source baseline; [PR #14](https://github.com/kaotickj/plagues-voice-studio/pull/14) merged November 8 | Preserves earlier RC4 narration/GPU/readiness changes and adds Linux Wine-based export. No public RC4 release/assets verified. |
-| RC2 release draft | Unpublished draft, not a supported download recommendation | GitHub metadata has `draft: true` and no publication date. Do not treat draft asset names as a release. |
-| Tested feature head `0aaeb57` | Merged by `fa33c43`; same source tree | Local Debian package/install checks passed on the creator's machine. Voice Studio PR CI was deliberately skipped, not passed. See Export and Bethesda for exact tool/game limits. |
+| RC2 Windows installer | Uploaded October 25, still an unpublished draft | Build `40228431649` succeeded at `8ed5d5a`; EXE and unexpired installer artifact remain available to authorized maintainers. Not current RC4 code or a public download recommendation. |
+| New feature source `e799e06`; docs `49e0cf9` | RC4 development on `feature/linux-bethesda-export` | 905 tests, 17 subtests, three skips; adds Speak As/direct conversion/Seed-VC. No matching final Windows/Linux installer. [Current gates](https://github.com/kaotickj/plagues-voice-studio/blob/49e0cf9d74e662a85f087e41014969306ba58fed/RELEASE_READINESS.md). |
+| Historical feature head `0aaeb57` | Merged by `fa33c43`; same source tree | Local Debian package/install checks passed on the creator's machine. Voice Studio PR CI was deliberately skipped, not passed. See Export and Bethesda for exact tool/game limits. |
 | Previous 0.3 alpha builds | Upgrade compatibility and historical evidence | Executable/installation names retain `030Experimental`; that name does not identify the visible release version. |
 | Previous stable 0.2.4 and 0.1.x | Legacy compatibility references only | Separate identities and read-only legacy voice discovery are documented. No current support period or fresh revalidation is established here. |
 
@@ -62,4 +63,4 @@ See [Plugins and DJ tools](https://github.com/kaotickj/plagues-voice-studio/wiki
 
 RC4 adds external AMD ROCm for Chatterbox, not Chatterbox Vulkan. Original English has recorded real GPU speech including reference conditioning/vocoder; Nano, Turbo and Multilingual GPU generation are not qualified by that result. One short IndexTTS 2.5 Linux ROCm render and listening acceptance is recorded; this does not establish longer scripts, all languages, fresh Windows setup or speedup.
 
-Public RC1 assets, current merged RC4 source and the tested local Debian package remain separate artifacts. Use [Testing and provenance](https://github.com/kaotickj/plagues-voice-studio/wiki/Testing-and-Provenance) for evidence and [Export and Bethesda](https://github.com/kaotickj/plagues-voice-studio/wiki/Export-and-Bethesda) for the evolving export boundary.
+Public RC1 assets, merged main, newer Speak As feature source and the tested local Debian package remain separate artifacts. Use [Testing and provenance](https://github.com/kaotickj/plagues-voice-studio/wiki/Testing-and-Provenance) for evidence and [Export and Bethesda](https://github.com/kaotickj/plagues-voice-studio/wiki/Export-and-Bethesda) for the evolving export boundary.

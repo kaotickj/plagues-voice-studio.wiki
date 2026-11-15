@@ -4,6 +4,27 @@
 
 Reviewed **November 8, 2026**. The current merged source is [`fa33c43586dfc754f38841a90947db0ba98da125`](https://github.com/kaotickj/plagues-voice-studio/tree/fa33c43586dfc754f38841a90947db0ba98da125) (**1.0.0rc4**); the newest published Voice Studio download remains **v1.0.0rc1**, marked prerelease. RC2 is an unpublished draft. Source, local packages and public downloads must not be treated as the same artifact.
 
+## November 15 source and artifact update
+
+The current feature application's `e799e06` tree passed **905 tests, 17 subtests,
+three skips**, with Python 3.12, offscreen Qt, temporary state and offline model
+settings. Subsequent commits change documentation only. See the
+[pinned assessment](https://github.com/kaotickj/plagues-voice-studio/blob/49e0cf9d74e662a85f087e41014969306ba58fed/RELEASE_READINESS.md) and
+[sync record](https://github.com/kaotickj/plagues-voice-studio/blob/49e0cf9d74e662a85f087e41014969306ba58fed/docs/SYNC_VALIDATION_20261115.md).
+No new inference, microphone session or installer build was run for this update.
+
+The RC1 Windows installer asset and RC2 draft installer asset responded to
+read-only availability checks. The RC2 retained installer artifact is unexpired;
+[its successful build](https://github.com/kaotickj/plagues-voice-studio/actions/runs/40228431649)
+used `8ed5d5a`, not the current feature source. Neither current feature push
+started Actions. Public RC1, draft RC2 and local RC4 evidence are not interchangeable.
+
+Documented Debian Chatterbox/Index GPU speech, Linux real-tool Bethesda exports
+and bounded Seed-VC trials remain useful but scoped evidence. The latter used
+one natural recording, not a new live microphone session; Windows/frozen GPU
+lifecycle and full supported-platform qualification remain open.
+
+
 ## Evidence labels
 
 | Label | Meaning |
