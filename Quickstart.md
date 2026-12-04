@@ -1,5 +1,7 @@
 # Quickstart
 
+> **December 4, 2026:** See [Current development features](https://github.com/kaotickj/plagues-voice-studio/wiki/Current-Development-Features) for RC4 main, including Bark and MOSS. The public installer is still RC1. Detailed older procedures below preserve the validation baseline named in each section.
+
 [Wiki home](https://github.com/kaotickj/plagues-voice-studio/wiki/Home) · [Installation](https://github.com/kaotickj/plagues-voice-studio/wiki/Installation-and-Platforms) · [Version matrix](https://github.com/kaotickj/plagues-voice-studio/wiki/Supported-Versions) · [Troubleshooting](https://github.com/kaotickj/plagues-voice-studio/wiki/Troubleshooting-and-Accessibility)
 
 Choose an actual published package using [Installation and platforms](https://github.com/kaotickj/plagues-voice-studio/wiki/Installation-and-Platforms). Public RC1 downloads and current RC4 source differ; the current README also describes intended, unreleased RC4 outputs. The installer does not include speech weights. This procedure starts with the simplest Chatterbox workflow; optional engine setup is in [Engines and models](https://github.com/kaotickj/plagues-voice-studio/wiki/Engines-and-Models).
