@@ -1,5 +1,7 @@
 # Voice and narration workflows
 
+> **December 4, 2026:** See [Current development features](https://github.com/kaotickj/plagues-voice-studio/wiki/Current-Development-Features) for RC4 main, including Bark and MOSS. The public installer is still RC1. Detailed older procedures below preserve the validation baseline named in each section.
+
 [Wiki home](https://github.com/kaotickj/plagues-voice-studio/wiki/Home) · [Quickstart](https://github.com/kaotickj/plagues-voice-studio/wiki/Quickstart) · [Engine setup](https://github.com/kaotickj/plagues-voice-studio/wiki/Engines-and-Models) · [Exports](https://github.com/kaotickj/plagues-voice-studio/wiki/Export-and-Bethesda)
 
 This guide follows the UI in source commit `fa33c43586dfc754f38841a90947db0ba98da125`. See [supported versions](https://github.com/kaotickj/plagues-voice-studio/wiki/Supported-Versions) before treating a source feature as verified in a particular package. The application is created by **KaotickJay / Plagued Mods**.
