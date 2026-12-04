@@ -5,6 +5,7 @@
 - [Versions and capability matrix](https://github.com/kaotickj/plagues-voice-studio/wiki/Supported-Versions)
 - [Installation and platforms](https://github.com/kaotickj/plagues-voice-studio/wiki/Installation-and-Platforms)
 - [Engines and models](https://github.com/kaotickj/plagues-voice-studio/wiki/Engines-and-Models)
+- [Current development features](https://github.com/kaotickj/plagues-voice-studio/wiki/Current-Development-Features)
 - [Advanced configuration](https://github.com/kaotickj/plagues-voice-studio/wiki/Advanced-Configuration)
 - [Storage, backup and recovery](https://github.com/kaotickj/plagues-voice-studio/wiki/Storage-Backup-and-Recovery)
 - [Voice and narration](https://github.com/kaotickj/plagues-voice-studio/wiki/Voice-and-Narration-Workflows)
