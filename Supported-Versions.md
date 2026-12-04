@@ -1,5 +1,7 @@
 # Supported versions and capability matrix
 
+> **December 4, 2026:** See [Current development features](https://github.com/kaotickj/plagues-voice-studio/wiki/Current-Development-Features) for RC4 main, including Bark and MOSS. The public installer is still RC1. Detailed older procedures below preserve the validation baseline named in each section.
+
 [Wiki home](https://github.com/kaotickj/plagues-voice-studio/wiki/Home) · [Installation](https://github.com/kaotickj/plagues-voice-studio/wiki/Installation-and-Platforms) · [Engines and models](https://github.com/kaotickj/plagues-voice-studio/wiki/Engines-and-Models) · [Testing provenance](https://github.com/kaotickj/plagues-voice-studio/wiki/Testing-and-Provenance)
 
 Release/development snapshot refreshed **November 15, 2026**; older engine/platform rows retain their November 8 evidence. The public **v1.0.0rc1** release is marked **prerelease**, not general availability. Menu support, published assets, historical test reports and current local observations are different evidence categories.
