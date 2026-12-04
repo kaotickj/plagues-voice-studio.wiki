@@ -1,5 +1,7 @@
 # Installation and platforms
 
+> **December 4, 2026:** See [Current development features](https://github.com/kaotickj/plagues-voice-studio/wiki/Current-Development-Features) for RC4 main, including Bark and MOSS. The public installer is still RC1. Detailed older procedures below preserve the validation baseline named in each section.
+
 [Wiki home](https://github.com/kaotickj/plagues-voice-studio/wiki/Home) · [Quickstart](https://github.com/kaotickj/plagues-voice-studio/wiki/Quickstart) · [Supported versions](https://github.com/kaotickj/plagues-voice-studio/wiki/Supported-Versions) · [Engine and model setup](https://github.com/kaotickj/plagues-voice-studio/wiki/Engines-and-Models)
 
 Plague's Voice Studio is created by **KaotickJay**. This page distinguishes the published `1.0.0rc1` downloads from merged `1.0.0rc4` source `fa33c43586dfc754f38841a90947db0ba98da125`, reviewed November 8, 2026. RC2 is an unpublished draft; no public RC4 installer was verified. An available package, a successful startup, a configured engine, and successful speech generation are separate checks. See [testing provenance](https://github.com/kaotickj/plagues-voice-studio/wiki/Testing-and-Provenance) before treating a platform as production accepted.
