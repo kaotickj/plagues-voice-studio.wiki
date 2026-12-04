@@ -1,5 +1,7 @@
 # Troubleshooting, accessibility and support
 
+> **December 4, 2026:** See [Current development features](https://github.com/kaotickj/plagues-voice-studio/wiki/Current-Development-Features) for RC4 main, including Bark and MOSS. The public installer is still RC1. Detailed older procedures below preserve the validation baseline named in each section.
+
 [Wiki home](https://github.com/kaotickj/plagues-voice-studio/wiki/Home) · [Quickstart](https://github.com/kaotickj/plagues-voice-studio/wiki/Quickstart) · [Engine/model setup](https://github.com/kaotickj/plagues-voice-studio/wiki/Engines-and-Models) · [Storage and recovery](https://github.com/kaotickj/plagues-voice-studio/wiki/Storage-Backup-and-Recovery) · [Testing and provenance](https://github.com/kaotickj/plagues-voice-studio/wiki/Testing-and-Provenance)
 
 Start with the README's basic setup/troubleshooting. This page provides deeper diagnosis for the current source and documents where verification stops. Preserve original scripts, reference recordings and project data before changing configuration.
