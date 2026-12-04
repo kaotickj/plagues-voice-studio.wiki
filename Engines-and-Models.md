@@ -1,5 +1,7 @@
 # Engines and models
 
+> **December 4, 2026:** See [Current development features](https://github.com/kaotickj/plagues-voice-studio/wiki/Current-Development-Features) for RC4 main, including Bark and MOSS. The public installer is still RC1. Detailed older procedures below preserve the validation baseline named in each section.
+
 [Wiki home](https://github.com/kaotickj/plagues-voice-studio/wiki/Home) · [Installation](https://github.com/kaotickj/plagues-voice-studio/wiki/Installation-and-Platforms) · [Version matrix](https://github.com/kaotickj/plagues-voice-studio/wiki/Supported-Versions) · [Storage](https://github.com/kaotickj/plagues-voice-studio/wiki/Storage-Backup-and-Recovery)
 
 This page is grounded in merged RC4 source `fa33c43586dfc754f38841a90947db0ba98da125`, reviewed November 8, 2026. Public RC1 packages may not contain these later repairs. **UI support is not a guarantee that a fresh installation, every language or every device has been tested.** The standard host packages are model-on-demand. Runtime packages, model files and saved voice references are different things.
