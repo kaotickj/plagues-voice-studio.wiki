@@ -1,9 +1,10 @@
 # Speak As — RC4 development
 
+> **December 4, 2026:** See [Current development features](https://github.com/kaotickj/plagues-voice-studio/wiki/Current-Development-Features) for RC4 main, including Bark and MOSS. The public installer is still RC1. Detailed older procedures below preserve the validation baseline named in each section.
+
 [Wiki home](https://github.com/kaotickj/plagues-voice-studio/wiki/Home) · [Version matrix](https://github.com/kaotickj/plagues-voice-studio/wiki/Supported-Versions) · [Release gates](https://github.com/kaotickj/plagues-voice-studio/wiki/Release-and-Support)
 
-This describes the newer `feature/linux-bethesda-export` source, not published
-RC1 installers. [Pinned source guide](https://github.com/kaotickj/plagues-voice-studio/blob/49e0cf9d74e662a85f087e41014969306ba58fed/SPEAK_AS.md) provides exact runtime
+Speak As is included in current RC4 source, not RC1 installers. The pinned guide records the earlier feature-branch validation. [Pinned source guide](https://github.com/kaotickj/plagues-voice-studio/blob/49e0cf9d74e662a85f087e41014969306ba58fed/SPEAK_AS.md) provides exact runtime
 fields and limits; [Seed-VC setup/evidence](https://github.com/kaotickj/plagues-voice-studio/blob/49e0cf9d74e662a85f087e41014969306ba58fed/SEED_VC.md) identifies its
 separate dependencies and licensing scope.
 
